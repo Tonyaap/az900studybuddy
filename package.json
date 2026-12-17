@@ -1,0 +1,18 @@
+{
+  "name": "studybuddy",
+  "version": "1.0.0",
+  "description": "AZ-900 notes + exam trainer",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "npm run check && vitepress build docs",
+    "preview": "vitepress preview docs",
+    "check": "node scripts/check-questions.mjs",
+    "assign-pool": "node scripts/assign-exam-pool.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.45"
+  },
+  "private": true
+}

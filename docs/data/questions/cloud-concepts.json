@@ -1,0 +1,2691 @@
+[
+  {
+    "id": "cc-svc-001",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "single",
+    "stem": "Your company plans to migrate 40 on-premises servers to Azure. The servers run a legacy application that requires a custom driver installed in the operating system. The servers must be migrated **without modifying the application**. Which cloud service type should you use?",
+    "options": [
+      "Infrastructure as a service (IaaS)",
+      "Platform as a service (PaaS)",
+      "Software as a service (SaaS)",
+      "Serverless computing"
+    ],
+    "answer": 0,
+    "explanation": "Installing a custom driver needs control of the operating system, and migrating without changes is a lift-and-shift. Only IaaS (Azure Virtual Machines) gives you full control of the OS.",
+    "breakdown": {
+      "0": "Correct. IaaS VMs give you full OS control, which is the classic lift-and-shift answer.",
+      "1": "PaaS manages the OS for you, so you can't install custom OS-level drivers.",
+      "2": "SaaS is a finished application. You can't run your own legacy app on it.",
+      "3": "Serverless (for example Functions) runs code snippets. It gives no OS access and would require rewriting the app."
+    },
+    "trap": "\"Without modifying\" plus \"OS-level control\" always means IaaS.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#infrastructure-as-a-service-iaas",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "cc-svc-002",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "In a SaaS deployment, Microsoft is responsible for protecting the data stored in the application.",
+      "In a PaaS deployment, the customer is responsible for patching the operating system.",
+      "In an IaaS deployment, Microsoft is responsible for the physical hosts."
+    ],
+    "answer": [
+      false,
+      false,
+      true
+    ],
+    "explanation": "The customer is always responsible for information and data, devices, and accounts/identities, even in SaaS. In PaaS, Microsoft manages the OS. In every model, Microsoft owns the physical layers: datacenter, network and hosts.",
+    "breakdown": {
+      "0": "No. Data is ALWAYS the customer's responsibility, whatever the service type.",
+      "1": "No. Microsoft patches the OS in PaaS. You patch the OS only in IaaS.",
+      "2": "Yes. Physical hosts, network and datacenter belong to the cloud provider in IaaS, PaaS and SaaS."
+    },
+    "trap": "Any statement saying Microsoft owns YOUR data or identities is a No.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#the-one-picture-summary",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-svc-003",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "match",
+    "stem": "Match each Azure offering to its cloud service type. Each service type may be used once, more than once, or not at all.",
+    "items": [
+      "Azure Virtual Machines",
+      "Azure SQL Database",
+      "Microsoft 365",
+      "Azure App Service",
+      "SQL Server installed on an Azure VM"
+    ],
+    "options": [
+      "IaaS",
+      "PaaS",
+      "SaaS"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      1,
+      0
+    ],
+    "explanation": "VMs are IaaS. Azure SQL Database and App Service are managed platforms (PaaS). Microsoft 365 is finished software (SaaS). SQL Server on a VM is still IaaS because you manage the VM's OS and the SQL installation.",
+    "breakdown": {
+      "0": "IaaS: you manage the OS.",
+      "1": "PaaS: a fully managed database engine.",
+      "2": "SaaS: a complete productivity application.",
+      "3": "PaaS: a managed web hosting platform.",
+      "4": "IaaS: running SQL inside your own VM means you patch the OS and SQL yourself."
+    },
+    "trap": "SQL Server on a VM (IaaS) vs Azure SQL Database (PaaS).",
+    "noteLink": "/notes/1-cloud-concepts/service-types#side-by-side-comparison",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "cc-svc-004",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "hotspot",
+    "stem": "A development team wants to deploy web apps without managing the underlying operating system or applying OS patches. This requirement describes ___.",
+    "blanks": [
+      [
+        "infrastructure as a service (IaaS)",
+        "platform as a service (PaaS)",
+        "software as a service (SaaS)",
+        "a private cloud"
+      ]
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "PaaS hands OS management and patching to Microsoft so developers can focus on code. App Service is the typical example.",
+    "breakdown": {
+      "0": "Correct answer: PaaS. IaaS would require the team to manage and patch the OS. SaaS is for consuming software, not deploying your own. A private cloud is a deployment model, not a service type."
+    },
+    "noteLink": "/notes/1-cloud-concepts/service-types#platform-as-a-service-paas",
+    "difficulty": 1,
+    "source": "seed",
+    "trap": "Microsoft manages and patches the OS, you bring the code = PaaS."
+  },
+  {
+    "id": "cc-svc-005",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "multi",
+    "stem": "Which **two** responsibilities remain with the customer regardless of the cloud service type? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Accounts and identities",
+      "Operating system",
+      "Information and data",
+      "Network controls",
+      "Physical hosts"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "According to the shared responsibility model, the customer always owns information and data, devices, and accounts and identities, in on-premises, IaaS, PaaS and SaaS alike.",
+    "breakdown": {
+      "0": "Correct. This is always the customer's.",
+      "1": "Moves to Microsoft in PaaS and SaaS.",
+      "2": "Correct. This is always the customer's.",
+      "3": "Shared in PaaS and Microsoft's in SaaS.",
+      "4": "Always Microsoft's in any cloud model."
+    },
+    "trap": "Remember the DAD layers: Data, Accounts, Devices.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#the-one-picture-summary",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "cc-cc-001",
+    "domain": "cloud-concepts",
+    "topic": "cloud-computing",
+    "type": "single",
+    "stem": "Which statement best describes **cloud computing**?",
+    "options": [
+      "The delivery of computing services, such as servers, storage, databases and networking, over the internet",
+      "Running all workloads in a datacenter that the organization owns, operates and maintains",
+      "Buying physical servers from a vendor who installs and maintains them in your datacenter",
+      "A licensing model in which applications are installed and run on each user's device"
+    ],
+    "answer": 0,
+    "explanation": "Microsoft defines cloud computing as the delivery of computing services over the internet. Those services include common IT infrastructure (VMs, storage, databases, networking) and newer services such as IoT, machine learning and AI.",
+    "breakdown": {
+      "0": "Correct. This is Microsoft's definition: computing services delivered over the internet.",
+      "1": "That's a traditional on-premises datacenter, where you're responsible for everything.",
+      "2": "You still own the hardware (CapEx). This is a hardware purchase, not cloud computing.",
+      "3": "That's traditional locally installed software, the opposite of consuming services over the internet."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#what-is-cloud-computing",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-cc-002",
+    "domain": "cloud-concepts",
+    "topic": "cloud-computing",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Cloud computing services are limited to infrastructure such as virtual machines, storage and networking.",
+      "With cloud computing, an organization can rapidly increase its IT capacity without waiting to build a new datacenter.",
+      "To prepare for a seasonal traffic peak, a company using the cloud must purchase the extra capacity months in advance."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "Cloud services include traditional infrastructure and also extend to IoT, machine learning and AI. Because services come over the internet, you aren't constrained by physical infrastructure, so you can expand quickly. Capacity is provisioned on demand, for example just for the launch period, and removed afterwards.",
+    "breakdown": {
+      "0": "No. Microsoft explicitly says cloud services expand beyond traditional IT to include IoT, machine learning and AI.",
+      "1": "Yes. You don't have to wait to build a datacenter; you use the cloud to expand your IT footprint quickly.",
+      "2": "No. Cloud computing moves planning from long procurement cycles to on-demand provisioning. You add capacity when you need it and release it afterwards."
+    },
+    "trap": "\"Must buy capacity in advance\" describes the traditional datacenter, not the cloud.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#what-is-cloud-computing",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-cc-003",
+    "domain": "cloud-concepts",
+    "topic": "cloud-computing",
+    "type": "hotspot",
+    "stem": "A retailer expects heavy traffic during a two-week product launch. Instead of buying extra servers, it deploys additional compute in Azure for the launch and deletes it afterwards. This approach relies on ___, and the cost is classified as ___.",
+    "blanks": [
+      [
+        "a private cloud",
+        "Azure Hybrid Benefit",
+        "the consumption-based model",
+        "vertical scaling"
+      ],
+      [
+        "capital expenditure (CapEx)",
+        "operational expenditure (OpEx)",
+        "a depreciating asset"
+      ]
+    ],
+    "answer": [
+      2,
+      1
+    ],
+    "explanation": "Paying only for the resources you use, and releasing them when demand drops, is the consumption-based model. Because you pay for cloud services as you consume them, cloud computing is classified as an operational expenditure (OpEx).",
+    "breakdown": {
+      "0": "The consumption-based model: add resources when demand increases and release them when it decreases. A private cloud requires buying hardware. Azure Hybrid Benefit is about reusing licenses. Vertical scaling makes one resource bigger; it isn't the billing model.",
+      "1": "OpEx: ongoing spending on services over time. CapEx is up-front spending on physical infrastructure, and a depreciating asset is something you own, such as a server you bought."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-model",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-srm-001",
+    "domain": "cloud-concepts",
+    "topic": "shared-responsibility",
+    "type": "single",
+    "stem": "Your company deploys an Azure virtual machine and installs Microsoft SQL Server on it. Who is responsible for applying updates and patches to SQL Server?",
+    "options": [
+      "Your company",
+      "Microsoft",
+      "Microsoft and your company share the patching equally",
+      "No one, because Azure virtual machines are patched automatically"
+    ],
+    "answer": 0,
+    "explanation": "A VM is IaaS. If you deploy a VM and install a database on it, you're responsible for the database's patches and updates, as well as the data. With a managed cloud SQL database (Azure SQL Database, PaaS), the provider maintains the database engine instead.",
+    "breakdown": {
+      "0": "Correct. On IaaS you own the OS and everything you install on it, including SQL Server patching.",
+      "1": "Microsoft would patch the database engine only if you used Azure SQL Database (PaaS), not SQL Server on a VM.",
+      "2": "There's no 'equal split' of patching on a VM. The software you install is yours to maintain.",
+      "3": "Azure doesn't automatically take over patching of software you install on an IaaS VM. Microsoft only owns the physical host, network and datacenter."
+    },
+    "trap": "SQL Server on a VM (IaaS: you patch) vs Azure SQL Database (PaaS: Microsoft patches the engine).",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#shared-responsibility-model",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-srm-002",
+    "domain": "cloud-concepts",
+    "topic": "shared-responsibility",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "When a workload moves from an on-premises datacenter to IaaS, responsibility for the physical network moves to the cloud provider.",
+      "In a SaaS deployment, the cloud provider runs the authentication platform, but the customer still manages its own users, roles and policies.",
+      "In a PaaS deployment, the customer is no longer responsible for the laptops and phones that connect to the cloud."
+    ],
+    "answer": [
+      true,
+      true,
+      false
+    ],
+    "explanation": "The physical datacenter, network and hosts become the provider's responsibility in every cloud service type, including IaaS. Identity and access is shared in PaaS and SaaS: the provider runs the platform (such as Microsoft Entra ID) while you manage your users, roles and policies. Devices are always the customer's responsibility.",
+    "breakdown": {
+      "0": "Yes. The physical layers (datacenter, network, hosts) move to the provider as soon as you leave on-premises, even with IaaS.",
+      "1": "Yes. Identity and access is shared in PaaS and SaaS. Microsoft runs the authentication platform; you manage your accounts and access.",
+      "2": "No. Devices (mobile and PCs) that connect to your cloud are ALWAYS the customer's responsibility, in every service type."
+    },
+    "trap": "Devices, data, and accounts/identities never move to Microsoft.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#what-always-stays-with-you",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-srm-003",
+    "domain": "cloud-concepts",
+    "topic": "shared-responsibility",
+    "type": "match",
+    "stem": "Match each responsibility to the party responsible for it under the shared responsibility model. Each option may be used once, more than once, or not at all.",
+    "items": [
+      "Physical hosts that run an Azure virtual machine",
+      "Data stored in Microsoft 365",
+      "Operating system of an Azure virtual machine",
+      "Operating system underlying Azure App Service",
+      "Laptops and phones that connect to Azure resources",
+      "Identity and directory infrastructure for a PaaS application"
+    ],
+    "options": [
+      "Customer",
+      "Microsoft",
+      "Shared between customer and Microsoft"
+    ],
+    "answer": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      2
+    ],
+    "explanation": "Microsoft always owns the physical layers. The customer always owns data, devices and accounts/identities. The OS belongs to the customer in IaaS and to Microsoft in PaaS and SaaS. Identity and directory infrastructure is shared in PaaS and SaaS.",
+    "breakdown": {
+      "0": "Microsoft: physical hosts are always the provider's, even for IaaS.",
+      "1": "Customer: information and data are always yours, even in SaaS.",
+      "2": "Customer: a VM is IaaS, so you manage and patch the OS.",
+      "3": "Microsoft: App Service is PaaS, so Microsoft manages the OS.",
+      "4": "Customer: devices are always the customer's responsibility.",
+      "5": "Shared: identity and directory infrastructure is shared in PaaS (and SaaS); it's yours in IaaS."
+    },
+    "trap": "Who patches the OS? IaaS = you. PaaS = Microsoft.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#the-one-picture-summary",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-srm-004",
+    "domain": "cloud-concepts",
+    "topic": "shared-responsibility",
+    "type": "single",
+    "stem": "Which responsibility belongs to the customer in an on-premises datacenter but moves **entirely** to the cloud provider as soon as the workload moves to IaaS?",
+    "options": [
+      "Patching the operating system",
+      "Physical security of the datacenter",
+      "Configuring network controls",
+      "Managing accounts and identities"
+    ],
+    "answer": 1,
+    "explanation": "In every cloud service type, including IaaS, the provider is responsible for the physical datacenter, physical network and physical hosts, which covers physical security, power, cooling and connectivity. OS patching and network controls stay with the customer in IaaS. Accounts and identities always stay with the customer.",
+    "breakdown": {
+      "0": "In IaaS the customer still patches the OS. It moves to Microsoft only with PaaS and SaaS.",
+      "1": "Correct. Physical security, power, cooling and connectivity are the provider's in every cloud model.",
+      "2": "Network controls are the customer's in IaaS, shared in PaaS and Microsoft's in SaaS.",
+      "3": "Accounts and identities are always the customer's, in every model."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#what-microsoft-always-owns",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-srm-005",
+    "domain": "cloud-concepts",
+    "topic": "shared-responsibility",
+    "type": "hotspot",
+    "stem": "Of the three cloud service types, ___ places the most responsibility on the customer, ___ places the most responsibility on the cloud provider, and ___ sits in the middle, with responsibility distributed between both.",
+    "blanks": [
+      [
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ],
+      [
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ],
+      [
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ]
+    ],
+    "answer": [
+      0,
+      2,
+      1
+    ],
+    "explanation": "IaaS places the most responsibility on the consumer: the provider covers only the physical basics (security, power, connectivity). SaaS places most responsibility on the provider. PaaS is the middle ground; Microsoft Learn describes it as distributing responsibility evenly between provider and consumer.",
+    "breakdown": {
+      "0": "IaaS: you manage the OS, apps, network controls and identity infrastructure.",
+      "1": "SaaS: you manage only your data, devices and accounts (identity is shared).",
+      "2": "PaaS: Microsoft manages the OS and runtime; you manage your application and data."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#what-depends-on-the-service-type",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-models-001",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "single",
+    "stem": "An organization uses a cloud environment that is dedicated exclusively to it. The hardware is located in a third-party facility and is operated by a hosting company. No other customers can use these resources. Which cloud model is this?",
+    "options": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Multi-cloud"
+    ],
+    "answer": 1,
+    "explanation": "A private cloud is used by a single entity. It can be hosted in your own on-site datacenter or in a dedicated offsite datacenter, potentially even by a third party. What defines it is single-organization use, not location.",
+    "breakdown": {
+      "0": "A public cloud is available to anyone who wants to buy services. Here the resources are dedicated to one organization.",
+      "1": "Correct. Single organization = private cloud, even when a third party hosts it offsite.",
+      "2": "Hybrid needs public AND private clouds connected together. Only a private environment is described.",
+      "3": "Multi-cloud means using two or more public cloud providers."
+    },
+    "trap": "\"Private\" means single organization, not \"in our own building\".",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#private-cloud",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-models-002",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "A private cloud must be located in the organization's own on-premises datacenter.",
+      "In a public cloud, anyone who wants to purchase cloud services can access and use the resources.",
+      "A hybrid cloud is a combination of two or more public cloud providers."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "A private cloud can be on-site or in a dedicated offsite datacenter, even one run by a third party. General public availability is the key difference between public and private clouds. Hybrid combines public and private clouds; two or more public providers is multi-cloud.",
+    "breakdown": {
+      "0": "No. A private cloud may be hosted on-site or offsite, including by a third party.",
+      "1": "Yes. This is Microsoft's definition of public cloud and the key difference from a private cloud.",
+      "2": "No. That's multi-cloud. Hybrid = public + private clouds in an inter-connected environment."
+    },
+    "trap": "Hybrid needs a private side; multiple public providers = multi-cloud.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-models",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-models-003",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "single",
+    "stem": "A company closed its last datacenter. It now hosts its web apps in Azure and runs its data analytics on another public cloud provider. Which term best describes this environment?",
+    "options": [
+      "Hybrid cloud",
+      "Multi-cloud",
+      "Private cloud",
+      "Community cloud"
+    ],
+    "answer": 1,
+    "explanation": "Using two or more public cloud providers, and managing resources and security in each, is multi-cloud. There's no private cloud or on-premises component, so it isn't hybrid.",
+    "breakdown": {
+      "0": "Hybrid requires a private cloud (on-premises or hosted) connected to a public cloud. The company has no private infrastructure left.",
+      "1": "Correct. Multiple public cloud providers = multi-cloud.",
+      "2": "Both providers are public clouds, available to any customer.",
+      "3": "A community cloud is shared by several organizations with common needs. It isn't one of Microsoft's AZ-900 cloud models and doesn't fit here."
+    },
+    "trap": "Two public clouds without any private cloud is NOT hybrid.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#multi-cloud",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-models-004",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "match",
+    "stem": "Match each characteristic to the cloud model it describes. Each cloud model may be used once, more than once, or not at all.",
+    "items": [
+      "No capital expenditure is required to scale up.",
+      "Data isn't co-located with other tenants' data.",
+      "Provides the most flexibility; you determine where to run your applications.",
+      "Hardware must be purchased for startup and maintenance.",
+      "Applications can be quickly provisioned and deprovisioned, and you pay only for what you use.",
+      "You manage resources and security across two or more public cloud providers."
+    ],
+    "options": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Multi-cloud"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ],
+    "explanation": "These characteristics come from Microsoft Learn's comparison table. Public: no CapEx to scale, quick provisioning, pay for what you use. Private: complete control, data not co-located with other tenants, hardware must be purchased and maintained. Hybrid: most flexibility, you decide where apps run. Multi-cloud: several public providers.",
+    "breakdown": {
+      "0": "Public cloud: the provider owns the hardware, so scaling needs no CapEx.",
+      "1": "Private cloud: resources are dedicated to one organization.",
+      "2": "Hybrid cloud: Microsoft describes it as providing the most flexibility.",
+      "3": "Private cloud: you buy and maintain the hardware (CapEx).",
+      "4": "Public cloud: consumption-based, rapid provisioning and deprovisioning.",
+      "5": "Multi-cloud: two or more public cloud providers."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#comparison-of-cloud-models",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "Public = no CapEx to scale. Private = not shared with other tenants, hardware must be bought. Hybrid = most flexibility. Multi-cloud = two or more public providers."
+  },
+  {
+    "id": "cc-models-005",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "single",
+    "stem": "A company runs a private cloud in its own datacenter. At the end of each quarter, its financial reporting jobs need much more compute capacity for a few days. Regulations require customer records to stay on-premises. The company wants to avoid buying hardware that sits idle most of the year. Which cloud model should it adopt?",
+    "options": [
+      "Public cloud only",
+      "Private cloud only",
+      "Hybrid cloud",
+      "Multi-cloud"
+    ],
+    "answer": 2,
+    "explanation": "A hybrid cloud lets a private cloud surge into the public cloud for increased, temporary demand, while you keep chosen data and services in the private cloud. That meets both the burst requirement and the on-premises data requirement.",
+    "breakdown": {
+      "0": "Moving everything to the public cloud would break the requirement that customer records stay on-premises.",
+      "1": "Private-only means buying hardware for the quarterly peak, which then sits idle most of the year.",
+      "2": "Correct. Keep the sensitive data private and burst the temporary compute into the public cloud.",
+      "3": "Multi-cloud means several public providers. It doesn't by itself address keeping data on-premises."
+    },
+    "trap": "\"Keep X on-premises\" + \"temporary extra capacity\" = hybrid.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#hybrid-cloud",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-models-006",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "single",
+    "stem": "Your company has servers in its own datacenter, virtual machines in Azure, and Kubernetes clusters at another public cloud provider. You need to manage and govern all of them from a single place in Azure. What should you use?",
+    "options": [
+      "Azure Arc",
+      "Azure VMware Solution",
+      "Azure Migrate",
+      "Azure Virtual Desktop"
+    ],
+    "answer": 0,
+    "explanation": "Azure Arc is a set of technologies that helps you manage your cloud environment, whether it's Azure only, a private datacenter, a hybrid configuration, or a multi-cloud environment running on several providers at once.",
+    "breakdown": {
+      "0": "Correct. Azure Arc extends Azure management and governance to on-premises and other-cloud resources.",
+      "1": "Azure VMware Solution runs VMware workloads in Azure. It doesn't manage resources in another cloud provider.",
+      "2": "Azure Migrate discovers, assesses and migrates workloads to Azure. It doesn't manage resources where they run.",
+      "3": "Azure Virtual Desktop delivers virtual desktops and apps. It isn't a management plane for servers."
+    },
+    "trap": "\"Manage on-prem + other clouds from Azure\" = Arc. Don't pick Migrate: nothing is being moved.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#azure-arc-and-azure-vmware-solution",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-models-007",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "single",
+    "stem": "A company runs hundreds of virtual machines on VMware vSphere in its private cloud. It wants to move these workloads to Azure quickly while keeping its existing VMware tools and skills. What should it use?",
+    "options": [
+      "Azure VMware Solution",
+      "Azure Arc",
+      "Azure Container Instances",
+      "Azure Virtual Desktop"
+    ],
+    "answer": 0,
+    "explanation": "Azure VMware Solution lets you run your VMware workloads in Azure with seamless integration and scalability. It's the answer when an organization is already established with VMware and wants to move to a public or hybrid cloud.",
+    "breakdown": {
+      "0": "Correct. It runs the VMware stack in Azure, so existing VMware tools and skills still apply.",
+      "1": "Azure Arc manages resources where they run. It doesn't host your VMware workloads in Azure.",
+      "2": "Container Instances runs containers. Moving VMs there would require re-platforming the workloads.",
+      "3": "Azure Virtual Desktop is for desktop and app virtualization, not for hosting VMware server workloads."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#azure-arc-and-azure-vmware-solution",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "Existing VMware workloads moving to Azure = Azure VMware Solution."
+  },
+  {
+    "id": "cc-models-008",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "multi",
+    "stem": "Which **two** statements about a private cloud are true? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "It gives the organization complete control over resources and security.",
+      "It can be hosted in an offsite datacenter, including one operated by a third party.",
+      "It requires no capital expenditure because capacity is rented by the hour.",
+      "Its resources are available to any organization that wants to buy them.",
+      "It's the best choice when you want to avoid buying and maintaining hardware."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "A private cloud is used by a single entity and gives complete control over resources and security. It can be on-site or in a dedicated offsite datacenter, potentially run by a third party. Its trade-offs: hardware must be purchased (CapEx), and you're responsible for hardware maintenance and updates.",
+    "breakdown": {
+      "0": "Correct. Complete control over resources and security is the main benefit of a private cloud.",
+      "1": "Correct. Location doesn't define a private cloud; single-organization use does.",
+      "2": "False. Microsoft notes that hardware must be purchased for startup and maintenance, which is CapEx.",
+      "3": "False. That's the public cloud. General public availability is the key difference.",
+      "4": "False. With a private cloud you're responsible for hardware maintenance and updates. To avoid that, choose the public cloud."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#private-cloud",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-models-009",
+    "domain": "cloud-concepts",
+    "topic": "cloud-models",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Arc can manage only resources that are deployed in Azure.",
+      "Azure Arc can help manage a multi-cloud environment that runs on several cloud providers at once.",
+      "Azure VMware Solution lets an organization run its VMware workloads in Azure."
+    ],
+    "answer": [
+      false,
+      true,
+      true
+    ],
+    "explanation": "Azure Arc manages your environment whether it's public cloud solely on Azure, a private cloud in your datacenter, a hybrid configuration or a multi-cloud environment. Azure VMware Solution runs VMware workloads in Azure.",
+    "breakdown": {
+      "0": "No. Arc's whole purpose is to extend Azure management to resources OUTSIDE Azure (on-premises, edge, other clouds).",
+      "1": "Yes. Microsoft explicitly lists multi-cloud environments on multiple providers.",
+      "2": "Yes. That's its purpose, with seamless integration and scalability."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#azure-arc-and-azure-vmware-solution",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-001",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "Which statement about the consumption-based model is **NOT** true?",
+    "options": [
+      "There are no upfront costs for hardware or datacenter infrastructure.",
+      "You must purchase and manage enough capacity to handle your highest expected peak.",
+      "You can add resources when demand increases.",
+      "You can release resources when demand decreases."
+    ],
+    "answer": 1,
+    "explanation": "Microsoft lists four benefits of the consumption-based model: no upfront costs, no need to purchase and manage capacity that may go underutilized, the ability to add resources when demand increases, and the ability to release them when demand decreases. Buying capacity for the peak is the traditional datacenter approach.",
+    "breakdown": {
+      "0": "True. This is one of the four benefits.",
+      "1": "NOT true, so this is the answer. Pre-buying peak capacity is exactly what the consumption-based model avoids.",
+      "2": "True. You add resources as demand grows.",
+      "3": "True. You release resources and stop paying for them."
+    },
+    "trap": "In a \"NOT true\" question, the traditional-datacenter statement is the answer.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-model",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-002",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "match",
+    "stem": "Match each expense to its type. Each expense type may be used once, more than once, or not at all.",
+    "items": [
+      "Buying physical servers for a new on-premises datacenter",
+      "The monthly charge for Azure virtual machines billed by usage",
+      "Constructing a new datacenter building",
+      "Paying for Azure Blob Storage per GB stored each month",
+      "Purchasing network switches and firewalls up front",
+      "A per-user monthly Microsoft 365 subscription"
+    ],
+    "options": [
+      "Capital expenditure (CapEx)",
+      "Operational expenditure (OpEx)"
+    ],
+    "answer": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "explanation": "CapEx is up-front spending on physical infrastructure such as servers, network hardware and datacenter space. OpEx is ongoing spending on services over time. Cloud services, paid as you consume them, are OpEx.",
+    "breakdown": {
+      "0": "CapEx: an up-front purchase of physical infrastructure.",
+      "1": "OpEx: you pay for compute as you consume it.",
+      "2": "CapEx: datacenter space and buildings are classic capital expenditures.",
+      "3": "OpEx: storage is billed by consumption.",
+      "4": "CapEx: network hardware bought up front.",
+      "5": "OpEx: a recurring subscription to a service."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#capex-vs-opex",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-003",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Cloud computing is classified as an operational expenditure because you pay for services as you consume them.",
+      "Capital expenditure refers to ongoing spending on services over time.",
+      "In an operational expenditure model, you must estimate future resource needs and buy capacity in advance."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "CapEx is up-front spending on physical infrastructure; OpEx is ongoing spending on services over time. Because you pay for cloud services as you consume them, cloud computing is OpEx. Estimating and pre-buying capacity is the traditional (CapEx) datacenter approach.",
+    "breakdown": {
+      "0": "Yes. Microsoft's exact reasoning for classifying cloud computing as OpEx.",
+      "1": "No. That's the definition of OpEx. CapEx is up-front spending on physical infrastructure.",
+      "2": "No. Pre-buying capacity is how a traditional datacenter (CapEx) works. In the cloud you match resources to actual demand."
+    },
+    "trap": "The definitions are often swapped in statements. Up-front = CapEx; ongoing = OpEx.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#capex-vs-opex",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-price-004",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "A company runs 20 Azure virtual machines of the same size in the same region, 24 hours a day. It expects this usage to stay the same for at least three years. It wants the **largest discount** on these specific VMs and accepts a long-term commitment. What should it use?",
+    "options": [
+      "A three-year Azure reservation",
+      "Azure Spot Virtual Machines",
+      "Pay-as-you-go pricing",
+      "A one-year Azure savings plan for compute"
+    ],
+    "answer": 0,
+    "explanation": "Reservations lock in savings (up to 72% versus pay-as-you-go) for a specific resource, size and region over a 1- or 3-year term. Microsoft says they offer deeper discounts than savings plans but work best when usage is stable and predictable, which is exactly this scenario.",
+    "breakdown": {
+      "0": "Correct. Stable usage of a specific VM size in one region is the textbook reservation case, and the 3-year term gives the bigger discount.",
+      "1": "Spot VMs can be evicted with 30 seconds' notice and have no SLA, so they're unsuitable for always-on production VMs.",
+      "2": "Pay-as-you-go has no commitment and therefore no commitment discount.",
+      "3": "Savings plans suit changing workloads. For stable, specific usage, a reservation gives a deeper discount, and a 1-year term saves less than 3 years."
+    },
+    "trap": "Stable + specific size + specific region = reservation. Flexible across services = savings plan.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-005",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "A company's compute usage keeps changing: it switches VM sizes, moves workloads between regions, and is migrating some apps from VMs to Azure App Service and Azure Container Apps. It wants a discount in exchange for a one-year commitment, and the discount must apply automatically across these changes. What should it purchase?",
+    "options": [
+      "An Azure savings plan for compute",
+      "An Azure reservation for a specific VM size",
+      "Azure Spot Virtual Machines",
+      "Azure Hybrid Benefit"
+    ],
+    "answer": 0,
+    "explanation": "A savings plan for compute is a commitment to a fixed hourly spend for 1 or 3 years. Its discount applies automatically across eligible compute services and regions (VMs, App Service, Functions Premium, Container Instances, Container Apps, Dedicated Host…), which makes it ideal for dynamic workloads.",
+    "breakdown": {
+      "0": "Correct. Savings plans follow your usage across services and regions.",
+      "1": "A reservation applies only to the specific resource, size and region you bought it for, so it wouldn't follow these changes.",
+      "2": "Spot VMs are not a commitment discount and don't apply to App Service or Container Apps.",
+      "3": "Azure Hybrid Benefit reuses existing licenses. It isn't a commitment discount on compute usage."
+    },
+    "trap": "\"Changes across services or regions\" points to the savings plan, not a reservation.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-007",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Spot Virtual Machines, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Spot Virtual Machines are covered by an uptime SLA.",
+      "When Azure needs the capacity back, it can evict a Spot VM with 30 seconds' notice.",
+      "Spot VMs are a good choice for a production database that must always be available."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "Spot VMs use Azure's unused capacity at a deep discount (up to 90%). There's no SLA and no high-availability guarantee, and Azure evicts them with 30 seconds' notice when it needs the capacity back or the price exceeds your maximum. They suit interruptible workloads such as batch jobs and dev/test.",
+    "breakdown": {
+      "0": "No. Microsoft states there is no SLA for Spot VMs.",
+      "1": "Yes. The eviction notice is 30 seconds (delivered through Scheduled Events on a best-effort basis).",
+      "2": "No. A workload that must always be available can't run on capacity that can be taken away at any time."
+    },
+    "trap": "Cheapest is not the same as suitable. Spot is only for workloads that tolerate interruptions.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-008",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "Your company owns Windows Server Datacenter licenses with active Software Assurance. It plans to migrate its Windows Server workloads to Azure virtual machines and wants to avoid paying for Windows Server licenses a second time. What should it use?",
+    "options": [
+      "Azure Hybrid Benefit",
+      "Azure Reservations",
+      "An Azure savings plan for compute",
+      "Azure Arc"
+    ],
+    "answer": 0,
+    "explanation": "Azure Hybrid Benefit lets you use qualifying on-premises licenses (with active Software Assurance or qualifying subscription licenses) in Azure. The Windows license is covered, so you pay only the base compute rate, which equals the Linux rate.",
+    "breakdown": {
+      "0": "Correct. It reuses existing Windows Server (or SQL Server) licenses in Azure.",
+      "1": "A VM reservation covers compute only. It explicitly doesn't cover the Windows software cost.",
+      "2": "Savings plans also discount compute infrastructure only, not software licenses.",
+      "3": "Azure Arc is a management tool. It doesn't change how licenses are billed for Azure VMs."
+    },
+    "trap": "Reservations and savings plans discount compute; Hybrid Benefit removes the license cost. They can be combined.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-009",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "match",
+    "stem": "Match each scenario to the most appropriate pricing option. Each option may be used once, more than once, or not at all.",
+    "items": [
+      "A stable workload on a specific VM size in one region, running 24/7 for three years",
+      "An overnight rendering job that can be interrupted and restarted; lowest possible price",
+      "Reusing existing SQL Server licenses that have active Software Assurance",
+      "A two-week proof of concept with unknown usage and no commitment",
+      "A fixed hourly spend commitment that applies across VMs, App Service and Container Apps",
+      "Code that runs only when a message arrives in a queue, billed per execution"
+    ],
+    "options": [
+      "Pay-as-you-go",
+      "Azure Reservations",
+      "Azure savings plan for compute",
+      "Azure Spot Virtual Machines",
+      "Azure Hybrid Benefit",
+      "Serverless (consumption) billing",
+      "Azure Dedicated Host"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      0,
+      2,
+      5
+    ],
+    "explanation": "Reservations: stable usage of specific resources. Spot: interruptible work at the lowest price. Hybrid Benefit: reuse licenses with Software Assurance. Pay-as-you-go: no commitment. Savings plan: an hourly spend commitment that is flexible across compute services. Serverless: pay per execution. Dedicated Host (physical servers dedicated to you) isn't a cost-saving model and isn't needed here.",
+    "breakdown": {
+      "0": "Azure Reservations: 1- or 3-year commitment to a specific resource, with the deepest discount for stable usage.",
+      "1": "Azure Spot Virtual Machines: unused capacity at up to 90% off, evictable, no SLA.",
+      "2": "Azure Hybrid Benefit: covers Windows Server and SQL Server licenses you already own.",
+      "3": "Pay-as-you-go: no commitment, ideal for short or unpredictable usage.",
+      "4": "Azure savings plan for compute: a $/hour commitment that applies automatically across eligible compute services.",
+      "5": "Serverless (consumption) billing: e.g. Azure Functions. You pay only when the code runs."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-010",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "multi",
+    "stem": "Which **two** statements about Azure Reservations are true? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Reservations are available with one-year or three-year terms.",
+      "Paying for a reservation monthly costs more in total than paying up front.",
+      "A reservation is a billing discount and doesn't affect the runtime state of your resources.",
+      "A virtual machine reservation also covers the Windows Server license cost.",
+      "A reservation can be canceled at any time for a full refund, with no limit."
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Reservations are 1- or 3-year commitments that save up to 72% versus pay-as-you-go. They're purely a billing discount applied automatically to matching resources. Monthly and up-front payment cost the same in total. A VM reservation covers compute only, not Windows software. Refunds are capped (USD 50,000 in a rolling 12-month window).",
+    "breakdown": {
+      "0": "Correct. 1-year or 3-year terms.",
+      "1": "False. Microsoft states the total cost of up-front and monthly reservations is the same, with no extra fees for monthly.",
+      "2": "Correct. It only changes billing; your resources keep running exactly as before.",
+      "3": "False. It covers compute only. Cover the license with Azure Hybrid Benefit.",
+      "4": "False. You can exchange or refund a reservation, but refunds are limited to USD 50,000 in a rolling 12-month window."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 3,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-price-011",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "hotspot",
+    "stem": "With an Azure savings plan for compute, you commit to a fixed ___ for a ___ term. Usage above the commitment is billed at ___.",
+    "blanks": [
+      [
+        "number of VMs of a specific size",
+        "hourly spend amount",
+        "monthly volume of data transfer"
+      ],
+      [
+        "1-month or 6-month",
+        "1-year or 3-year",
+        "5-year"
+      ],
+      [
+        "Spot prices",
+        "no charge",
+        "pay-as-you-go rates"
+      ]
+    ],
+    "answer": [
+      1,
+      1,
+      2
+    ],
+    "explanation": "A savings plan is a commitment to spend a fixed dollar amount per hour for a one-year or three-year term. The discount applies automatically to eligible usage each hour. Once the hourly commitment is used up, the remaining usage is billed at regular pay-as-you-go rates, and unused commitment for an hour expires.",
+    "breakdown": {
+      "0": "Hourly spend amount. Committing to a specific VM size describes a reservation, not a savings plan.",
+      "1": "1-year or 3-year, the same terms as reservations.",
+      "2": "Pay-as-you-go rates. Usage beyond the commitment isn't free and isn't billed at Spot prices."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-012",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "multi",
+    "stem": "Which **three** are benefits of the consumption-based model, according to Microsoft? Each correct answer presents part of the solution. Select three.",
+    "options": [
+      "No upfront costs for hardware or datacenter infrastructure",
+      "No need to purchase and manage capacity that may go underutilized",
+      "The ability to add resources when demand increases",
+      "A fixed monthly bill regardless of how much you use",
+      "Ownership of the physical hardware your workloads run on"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Microsoft lists four benefits: no upfront costs, no need to purchase capacity that may go underutilized, the ability to add resources when demand increases, and the ability to release them when demand decreases. The bill varies with usage, and you don't own the hardware.",
+    "breakdown": {
+      "0": "Correct. No CapEx.",
+      "1": "Correct. You don't pay for idle capacity.",
+      "2": "Correct. You scale with demand.",
+      "3": "Wrong. Consumption-based means the bill varies with use, so you pay for what you use.",
+      "4": "Wrong. The cloud provider owns and maintains the hardware; you rent it."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-model",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-001",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "single",
+    "stem": "You need to run code that creates a thumbnail every time an image is uploaded to Azure Blob Storage. You don't want to manage any servers, and you want to pay only when the code actually runs. What should you use?",
+    "options": [
+      "Azure Functions",
+      "Azure Virtual Machines",
+      "A web app in an Azure App Service plan",
+      "Azure Virtual Desktop"
+    ],
+    "answer": 0,
+    "explanation": "Azure Functions is event-driven serverless compute: a Blob Storage trigger runs your code when a file is uploaded. On a consumption-based plan you're billed per execution and resource consumption, and Azure provisions and scales the infrastructure.",
+    "breakdown": {
+      "0": "Correct. Event-driven (blob trigger), no server management, pay per execution.",
+      "1": "VMs are IaaS: you manage the OS and pay while the VM runs, even when idle.",
+      "2": "App Service is PaaS but runs on an always-on plan that you pay for per instance, even when nothing happens.",
+      "3": "Azure Virtual Desktop delivers desktops to users; it doesn't run event-driven code."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-002",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "With serverless computing, no servers are used to run your code.",
+      "Serverless applications are event-driven and run only when a trigger occurs.",
+      "Azure Logic Apps lets you build serverless workflows with little or no code."
+    ],
+    "answer": [
+      false,
+      true,
+      true
+    ],
+    "explanation": "Servers still run the code. \"Serverless\" means provisioning and managing them is invisible to you. Serverless apps run in response to events (HTTP requests, timers, messages, file uploads). Logic Apps automates workflows with little or no code, using prebuilt connectors.",
+    "breakdown": {
+      "0": "No. The servers exist; the cloud provider provisions, scales and manages them for you.",
+      "1": "Yes. Serverless code runs only when triggered, which is why you can pay per execution.",
+      "2": "Yes. Logic Apps is a designer-first, low-code/no-code service; Microsoft describes apps built on it as serverless."
+    },
+    "trap": "Serverless still runs on servers. You just don't manage them.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-003",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "single",
+    "stem": "Which characteristic distinguishes serverless computing, such as Azure Functions on a consumption-based plan, from hosting a web app on an Azure App Service plan?",
+    "options": [
+      "You don't manage or patch the operating system.",
+      "You're billed per execution, and the service can scale to zero when idle.",
+      "Microsoft is responsible for the physical datacenter.",
+      "You're responsible for your application's data."
+    ],
+    "answer": 1,
+    "explanation": "Both App Service and serverless spare you OS management, and in both Microsoft owns the physical layers while you own your data. The difference is billing and scaling: serverless runs only when triggered, bills per execution and resource consumption, and scales automatically, including down to zero. An App Service plan is billed for its instances whether or not anyone uses the app.",
+    "breakdown": {
+      "0": "True for both. App Service is PaaS, so Microsoft manages the OS there too.",
+      "1": "Correct. Per-execution billing and scale-to-zero are what set serverless apart.",
+      "2": "True for every cloud service, so it doesn't distinguish them.",
+      "3": "True for every service type (the customer always owns data), so it doesn't distinguish them."
+    },
+    "trap": "Look for the option that is true of only ONE of the two services.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless-vs-paas",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-004",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "hotspot",
+    "stem": "A team wants to automate a business process: when an email with an attachment arrives in an Outlook mailbox, save the attachment to SharePoint and post a message in a Teams channel. They want a serverless, designer-based solution that uses prebuilt connectors and requires little or no code. They should use ___.",
+    "blanks": [
+      [
+        "Azure Functions",
+        "Azure Virtual Machines",
+        "Azure Logic Apps",
+        "Azure App Service"
+      ]
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Azure Logic Apps is designer-first workflow automation with 1,400+ prebuilt connectors (such as Office 365 Outlook, SharePoint and Teams), built with little or no code. Azure Functions is the code-first serverless option.",
+    "breakdown": {
+      "0": "Correct answer: Azure Logic Apps (low-code workflows with connectors). Functions is serverless but code-first, so you'd have to write the integration code. VMs (IaaS) and App Service (PaaS) aren't low-code workflow services."
+    },
+    "trap": "Workflow + connectors + no code = Logic Apps. Code triggered by an event = Functions.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-005",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "multi",
+    "stem": "Which **two** statements describe serverless computing? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "The cloud provider automatically provisions, scales and manages the infrastructure that runs the code.",
+      "You pay for the compute resources your code consumes while it runs.",
+      "You must choose, configure and patch the operating system.",
+      "You pay a fixed monthly fee for reserved capacity whether or not the code runs.",
+      "It's a cloud deployment model, like public, private and hybrid cloud."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "In serverless computing the provider handles provisioning, scaling and management of the infrastructure, the code runs in response to events, and you pay per execution and the resources consumed. You don't manage an OS. Serverless is an execution and billing model (PaaS-style), not a deployment model.",
+    "breakdown": {
+      "0": "Correct. Infrastructure management is invisible to the developer.",
+      "1": "Correct. Consumption-based billing per execution.",
+      "2": "Wrong. Managing the OS is IaaS.",
+      "3": "Wrong. That describes always-on or reserved capacity, the opposite of pay-per-execution.",
+      "4": "Wrong. Deployment models are public, private, hybrid (and multi-cloud). Serverless runs inside a cloud."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-001",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "An online store's traffic varies widely during the day. The company wants Azure to **automatically** add VM instances when traffic rises and remove them when it falls, so it never pays for idle capacity. Which cloud concept does this describe?",
+    "options": [
+      "Elasticity",
+      "High availability",
+      "Reliability",
+      "Governance"
+    ],
+    "answer": 0,
+    "explanation": "Automatically adding and removing resources as demand changes is elasticity: autoscale, or horizontal scaling done automatically. Microsoft's current module describes it as scaling out and in \"either automatically or manually\" and as autoscaling.",
+    "breakdown": {
+      "0": "Correct. Automatic growth and shrinkage that tracks demand.",
+      "1": "High availability is about staying up despite disruptions (uptime/SLA), not matching capacity to load.",
+      "2": "Reliability is about recovering from failures and continuing to function.",
+      "3": "Governance is about standards, compliance and auditing."
+    },
+    "trap": "Adding resources because of LOAD = scalability/elasticity. Because of FAILURE = high availability.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#elasticity-and-autoscale",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-002",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "hotspot",
+    "stem": "Adding more CPUs and RAM to an existing virtual machine is called ___. Adding more virtual machine instances to share the load is called ___.",
+    "blanks": [
+      [
+        "scaling out (horizontal scaling)",
+        "scaling in",
+        "scaling up (vertical scaling)",
+        "load balancing"
+      ],
+      [
+        "scaling up (vertical scaling)",
+        "scaling down",
+        "load balancing",
+        "scaling out (horizontal scaling)"
+      ]
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Vertical scaling changes the capabilities of a resource: scale up (more CPU/RAM) or scale down. Horizontal scaling changes the number of resources: scale out (more VMs or containers) or scale in.",
+    "breakdown": {
+      "0": "Scaling up (vertical). Scaling in removes instances, and load balancing distributes traffic without adding capacity.",
+      "1": "Scaling out (horizontal). Scaling down reduces a resource's size, and load balancing doesn't add instances."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#vertical-vs-horizontal-scaling",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-003",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "A service with a 99.9% SLA can be unavailable for about 43 minutes in a month without breaching the SLA.",
+      "An SLA of 99.99% allows more downtime per month than an SLA of 99.95%.",
+      "An SLA of 99.95% allows about 21.6 minutes of downtime in a 30-day month."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "A 30-day month has 43,200 minutes. 0.1% of that is 43.2 minutes (43.8 for an average month of 43,800 minutes). 0.05% is 21.6 minutes and 0.01% is 4.32 minutes. A higher SLA percentage allows LESS downtime.",
+    "breakdown": {
+      "0": "Yes. 43.2 minutes for a 30-day month, about 43.8 for an average month.",
+      "1": "No. 99.99% allows about 4.3 minutes per month; 99.95% allows about 21.6. More 9s means less downtime.",
+      "2": "Yes. 43,200 × 0.0005 = 21.6 minutes."
+    },
+    "trap": "More 9s = LESS downtime. Each extra 9 cuts the allowed downtime by a factor of 10.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#slas-and-downtime-math",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-004",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "An application runs on Azure App Service, which has an SLA of 99.95%. It stores data in Azure SQL Database, which has an SLA of 99.99%. The application fails if either service is unavailable. What is the composite SLA of the application?",
+    "options": [
+      "99.99%",
+      "99.97%",
+      "99.95%",
+      "99.94%"
+    ],
+    "answer": 3,
+    "explanation": "For services that all must be available, you multiply the SLAs: 0.9995 × 0.9999 = 0.99940005 ≈ 99.94%. The composite SLA is always lower than the lowest individual SLA.",
+    "breakdown": {
+      "0": "That's the highest individual SLA. A dependency chain can't be more available than its weakest link.",
+      "1": "That's the average of the two SLAs. SLAs multiply; they aren't averaged.",
+      "2": "That's the lowest individual SLA. Adding a second dependency lowers availability further.",
+      "3": "Correct. 99.95% × 99.99% ≈ 99.94%."
+    },
+    "trap": "The composite of dependent services is BELOW the lowest SLA, not equal to it.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#composite-slas",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "cc-ben-005",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "hotspot",
+    "stem": "An application depends on two Azure services, each with an SLA of 99.9%, and fails if either one is unavailable. The application's composite SLA is ___ 99.9%. To increase the application's availability, you should ___.",
+    "blanks": [
+      [
+        "higher than",
+        "equal to",
+        "lower than"
+      ],
+      [
+        "add a third dependent service",
+        "buy an Azure reservation",
+        "deploy redundant instances of the application, for example in a second region with failover",
+        "scale the VMs up to a larger size"
+      ]
+    ],
+    "answer": [
+      2,
+      2
+    ],
+    "explanation": "Dependent SLAs multiply: 0.999 × 0.999 ≈ 99.8%, which is lower than either service on its own. Availability goes up when you add redundancy (independent copies that can take over), not when you add more dependencies.",
+    "breakdown": {
+      "0": "Lower than. 99.9% × 99.9% ≈ 99.8%.",
+      "1": "Deploy redundant instances. A third dependency would lower the composite again, a reservation only changes billing, and a bigger VM adds capacity, not redundancy."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#composite-slas",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "cc-ben-006",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "Thanks to its decentralized design, the cloud lets you deploy resources in regions around the world, so that if one region has a catastrophic event, other regions keep running. Which benefit of the cloud does this describe?",
+    "options": [
+      "Reliability",
+      "Predictability",
+      "Scalability",
+      "Manageability"
+    ],
+    "answer": 0,
+    "explanation": "Reliability is the ability of a system to recover from failures and continue to function. Microsoft ties it directly to the cloud's decentralized design and global scale: other regions keep running when one fails. It's also a pillar of the Azure Well-Architected Framework.",
+    "breakdown": {
+      "0": "Correct. Decentralized, multi-region design that survives failures is reliability.",
+      "1": "Predictability is about forecasting performance and cost.",
+      "2": "Scalability is about adjusting resources to meet demand, not surviving failures.",
+      "3": "Manageability is about how you manage resources (of/in the cloud)."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#reliability",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-007",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "match",
+    "stem": "Match each requirement to the cloud benefit it describes. Each benefit may be used once, more than once, or not at all.",
+    "items": [
+      "The finance team must forecast next quarter's cloud spend from current usage trends.",
+      "If a datacenter region suffers a disaster, the solution must recover and keep functioning from another region.",
+      "Resources must be deployed from templates so they meet regulatory requirements, and auditing must flag non-compliant resources.",
+      "Administrators want to manage resources through a web portal, a command-line interface and PowerShell.",
+      "The service must have a guaranteed uptime of at least 99.95%.",
+      "The app must handle three times the usual traffic during a sales event by adding resources."
+    ],
+    "options": [
+      "High availability",
+      "Scalability",
+      "Reliability",
+      "Predictability",
+      "Security and governance",
+      "Manageability"
+    ],
+    "answer": [
+      3,
+      2,
+      4,
+      5,
+      0,
+      1
+    ],
+    "explanation": "Forecasting spend = (cost) predictability. Recovering from failure via other regions = reliability. Templates and compliance auditing = governance. Portal, CLI and PowerShell = manageability (management in the cloud). Uptime guarantee (SLA) = high availability. Adding resources to meet demand = scalability.",
+    "breakdown": {
+      "0": "Predictability: cost predictability means forecasting cloud spend.",
+      "1": "Reliability: recover from failures and continue to function, using other regions.",
+      "2": "Security and governance: templates enforce standards; cloud auditing flags non-compliance.",
+      "3": "Manageability: management IN the cloud (portal, CLI, APIs, PowerShell).",
+      "4": "High availability: an uptime guarantee expressed as an SLA.",
+      "5": "Scalability: adjust resources to meet demand."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#exam-phrase-cheat-sheet",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-008",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Cloud-based auditing can flag resources that are out of compliance with your baseline and suggest mitigation strategies.",
+      "If you want maximum control over security, including operating system patching, SaaS is the best choice.",
+      "Cloud providers are typically well suited to handle distributed denial of service (DDoS) attacks."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Cloud governance features include templates and cloud-based auditing that flags non-compliant resources and provides mitigation strategies. For maximum security control, IaaS lets you manage the OS and installed software, including patches. If you want patches handled automatically, choose PaaS or SaaS. Cloud providers are typically well suited to handling DDoS attacks.",
+    "breakdown": {
+      "0": "Yes. Cloud-based auditing is a governance benefit Microsoft calls out by name.",
+      "1": "No. IaaS gives maximum control. SaaS gives the least control; Microsoft patches everything below your data.",
+      "2": "Yes. The provider's scale makes the network more robust against DDoS."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#security-and-governance",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-009",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "match",
+    "stem": "Match each capability to the type of cloud manageability it represents. Each type may be used once, more than once, or not at all.",
+    "items": [
+      "Managing resources through the Azure portal",
+      "Receiving automatic alerts based on configured metrics",
+      "Calling REST APIs to create resources",
+      "Monitoring resource health and automatically replacing failing resources",
+      "Running Azure PowerShell scripts",
+      "Deploying resources from a preconfigured template"
+    ],
+    "options": [
+      "Management of the cloud",
+      "Management in the cloud"
+    ],
+    "answer": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "explanation": "Management OF the cloud is about managing the resources themselves: autoscale, deploying from templates, health monitoring with automatic replacement, and automatic alerts. Management IN the cloud is about how you manage: web portal, command-line interface, APIs and PowerShell.",
+    "breakdown": {
+      "0": "In the cloud: the portal is a way to manage.",
+      "1": "Of the cloud: automatic alerts on configured metrics.",
+      "2": "In the cloud: APIs are a way to manage.",
+      "3": "Of the cloud: health monitoring with automatic replacement.",
+      "4": "In the cloud: PowerShell is a way to manage.",
+      "5": "Of the cloud: template-based deployment removes manual configuration."
+    },
+    "trap": "Templates sound like a tool, but Microsoft lists them under management OF the cloud.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#manageability",
+    "difficulty": 3,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-ben-010",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "multi",
+    "stem": "Which **two** statements describe **scalability** in the cloud? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "The ability to adjust resources to meet demand",
+      "When demand drops, you can reduce resources and therefore reduce costs",
+      "A guaranteed minimum uptime backed by a service-level agreement",
+      "The ability of a system to recover from failures and continue to function",
+      "The ability to forecast the cost of your cloud spend"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Microsoft defines scalability as the ability to adjust resources to meet demand, and notes that, because the cloud is consumption-based, scaling down when demand drops also saves money.",
+    "breakdown": {
+      "0": "Correct. Microsoft's definition of scalability.",
+      "1": "Correct. The second benefit of scalability: you aren't overpaying.",
+      "2": "Wrong. That's high availability (SLAs).",
+      "3": "Wrong. That's reliability.",
+      "4": "Wrong. That's cost predictability."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#scalability",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-011",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "multi",
+    "stem": "Which **two** support **cost predictability** rather than performance predictability? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Estimating the cost of a planned deployment with the Azure pricing calculator",
+      "Tracking resource usage and spend in real time with Microsoft Cost Management",
+      "Autoscaling",
+      "Load balancing",
+      "High availability"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Cost predictability means predicting or forecasting cloud spend: tracking resource use in real time, analysing trends, and estimating with tools like the pricing calculator. Microsoft lists autoscaling, load balancing and high availability as concepts that support performance predictability.",
+    "breakdown": {
+      "0": "Correct. The pricing calculator estimates potential cloud spend before you deploy.",
+      "1": "Correct. Real-time tracking and analysis let you forecast future costs.",
+      "2": "Wrong. Autoscaling supports performance predictability (resources to meet demand).",
+      "3": "Wrong. Load balancing supports performance predictability (redirecting overload).",
+      "4": "Wrong. Microsoft lists high availability under performance predictability."
+    },
+    "trap": "Autoscaling saves money, but Microsoft files it under PERFORMANCE predictability.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#predictability",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-012",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Scaling out adds more instances of a resource, such as more virtual machines.",
+      "Vertical scaling is also called scaling out.",
+      "Horizontal scaling can be performed only manually."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "Horizontal scaling changes the number of resources: scale out (add) and scale in (remove), either automatically or manually. Vertical scaling changes a resource's capabilities: scale up (more CPU/RAM) and scale down.",
+    "breakdown": {
+      "0": "Yes. Out/in = more or fewer instances.",
+      "1": "No. Vertical = up/down. Out/in is horizontal.",
+      "2": "No. Microsoft says resources can be scaled out or in \"either automatically or manually\"."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#vertical-vs-horizontal-scaling",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "Out/in = horizontal = number of instances. Up/down = vertical = CPU/RAM. Horizontal scaling can be automatic or manual."
+  },
+  {
+    "id": "cc-svc-006",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "multi",
+    "stem": "Which **two** scenarios are best suited to **platform as a service (PaaS)**? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Developers want to build and deploy a web app without managing the operating system or runtime patching.",
+      "Employees need email and calendars, and IT doesn't want to manage any software.",
+      "A team needs a managed relational database where Microsoft handles patching of the database engine.",
+      "A legacy application requires a custom kernel driver installed in the operating system.",
+      "An administrator must lift-and-shift existing virtual machines to Azure without changes."
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "PaaS gives developers a managed platform: Microsoft handles the OS, patching, middleware and runtime, and you manage your app and data. Examples are App Service and Azure SQL Database. Finished email software is SaaS. OS-level control and lift-and-shift are IaaS.",
+    "breakdown": {
+      "0": "Correct. App Service, the classic PaaS development framework.",
+      "1": "Wrong. Using a finished application (Microsoft 365) is SaaS.",
+      "2": "Correct. Azure SQL Database is a managed PaaS database.",
+      "3": "Wrong. Installing OS drivers needs OS control, which means IaaS.",
+      "4": "Wrong. Moving VMs without changes is the classic IaaS lift-and-shift."
+    },
+    "noteLink": "/notes/1-cloud-concepts/service-types#platform-as-a-service-paas",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-007",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Of the three cloud service types, IaaS gives the customer the most control over cloud resources.",
+      "With PaaS, the customer is responsible for installing and patching the operating system that the platform runs on.",
+      "Moving from IaaS to SaaS, the customer gives up control in exchange for less management responsibility."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "IaaS = most control and most responsibility. PaaS = Microsoft manages the OS, patching, middleware and runtime. SaaS = least control and least responsibility. Control and responsibility move together across the three types.",
+    "breakdown": {
+      "0": "Yes. IaaS gives you control of everything from the OS up.",
+      "1": "No. In PaaS, Microsoft manages and patches the OS.",
+      "2": "Yes. More responsibility handed to Microsoft means less control for you."
+    },
+    "noteLink": "/notes/1-cloud-concepts/service-types#side-by-side-comparison",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-006",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "single",
+    "stem": "Whenever a new blob is created in a storage account, three separate applications must be notified so that each can react. The solution must use a **publish-subscribe** model in which events are **pushed** to subscribers, so the applications never have to poll the storage account. What should you use?",
+    "options": [
+      "Azure Event Hubs",
+      "Azure Event Grid",
+      "Azure Service Bus queue",
+      "Azure Logic Apps"
+    ],
+    "answer": 1,
+    "explanation": "Event Grid is Azure's serverless publish-subscribe event router. You create event subscriptions, and Event Grid pushes each event (such as 'blob created') to every configured handler. This replaces inefficient polling.",
+    "breakdown": {
+      "0": "Event Hubs ingests high-volume telemetry streams for big-data analytics. It isn't a push-based pub/sub router for discrete events.",
+      "1": "Correct. Pub/sub plus push to multiple subscribers means Event Grid.",
+      "2": "A Service Bus queue is an enterprise message broker. Consumers receive (pull) messages from it, and each queue message goes to one consumer.",
+      "3": "Logic Apps runs a workflow. It can be one of the event handlers, but it isn't the pub/sub service that pushes events to several subscribers."
+    },
+    "trap": "\"Push\" or \"pub/sub\" in the question means Event Grid.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#azure-event-grid",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-svl-007",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "yesno",
+    "stem": "For each of the following statements about PaaS and serverless computing, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "With a PaaS service such as Azure App Service, you typically configure autoscale rules or an instance count yourself.",
+      "Serverless computing gives developers more control over the deployment environment than PaaS does.",
+      "An Azure function on the Flex Consumption plan runs continuously, even when no events occur."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "PaaS and serverless both remove server management. PaaS gives you more control (plan, size, instance count) but you configure scaling yourself. Serverless gives you less control, scales automatically, and its code executes only when invoked.",
+    "breakdown": {
+      "0": "Yes. In App Service you choose the plan and configure autoscale or the instance count.",
+      "1": "No. It's the reverse: serverless gives you LESS control over the environment, because the platform decides.",
+      "2": "No. Serverless code executes only when triggered, and the plan can scale to zero when idle."
+    },
+    "trap": "More control means PaaS. Less control but automatic scaling means serverless.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless-vs-paas",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-008",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "match",
+    "stem": "Match each requirement to the Azure service that best meets it. Each service may be used once, more than once, or not at all.",
+    "items": [
+      "Push 'resource created' events from a subscription to several subscriber endpoints",
+      "Run custom C# code that resizes an image each time one is uploaded, billed per execution",
+      "Copy Outlook attachments to SharePoint every hour using prebuilt connectors and no code",
+      "Host an always-on web application with deployment slots and autoscale rules you configure"
+    ],
+    "options": [
+      "Azure Functions",
+      "Azure Logic Apps",
+      "Azure Event Grid",
+      "Azure App Service",
+      "Azure Event Hubs"
+    ],
+    "answer": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "explanation": "The serverless trio: Event Grid pushes events (pub/sub), Functions runs code on events, and Logic Apps builds connector-based workflows with little or no code. An always-on app with configured autoscale is classic PaaS (App Service). Event Hubs (big-data streaming) isn't needed.",
+    "breakdown": {
+      "0": "Event Grid: pub/sub event routing that pushes events to subscribers.",
+      "1": "Azure Functions: code-first, event-driven, pay per execution.",
+      "2": "Logic Apps: designer-first workflows built from prebuilt connectors, with a recurrence (schedule) trigger.",
+      "3": "App Service: PaaS with more control (deployment slots, autoscale rules you configure) that runs whether or not it's called."
+    },
+    "trap": "Event Hubs is the unused distractor. It's for streaming telemetry, not routing discrete events.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-009",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "hotspot",
+    "stem": "Azure Event Grid uses a ___ model. After you create an event subscription, Event Grid ___ the event handler.",
+    "blanks": [
+      [
+        "request-response",
+        "batch-processing",
+        "publish-subscribe",
+        "peer-to-peer"
+      ],
+      [
+        "waits for polling requests from",
+        "pushes events to",
+        "replicates events to a paired region before notifying",
+        "stores events until a scheduled run of"
+      ]
+    ],
+    "answer": [
+      2,
+      1
+    ],
+    "explanation": "Event Grid is a publish-subscribe (pub/sub) service. Publishers (event sources) send events, and Event Grid pushes them to the handlers defined in event subscriptions, so handlers don't have to poll.",
+    "breakdown": {
+      "0": "publish-subscribe: event sources publish, and subscribers receive what they subscribed to.",
+      "1": "pushes events to: push delivery replaces inefficient polling (pull). Namespace topics can also do pull delivery, but an event subscription uses push."
+    },
+    "trap": "Event Grid = pub/sub + PUSH.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#azure-event-grid",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-svl-010",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "multi",
+    "stem": "Which **two** statements about how Azure Functions is billed are true? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "On the Flex Consumption plan, billing is based on executions and the memory used while functions run.",
+      "On a Dedicated (App Service) plan, you pay App Service plan rates even when no functions are running.",
+      "Every Azure Functions hosting plan bills only per execution.",
+      "On the Premium plan, all instances scale to zero, so you pay nothing while the app is idle.",
+      "Azure Functions can't be billed per execution; only Azure Logic Apps can."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Pay-per-execution billing applies to the serverless plans (Flex Consumption and the legacy Consumption plan). On a Dedicated plan you pay normal App Service rates for the instances, and the Premium plan always keeps at least one warm instance that you pay for.",
+    "breakdown": {
+      "0": "Correct. Flex Consumption bills by executions plus memory while they run (plus any always-ready instances).",
+      "1": "Correct. A Dedicated plan is billed like any App Service plan, whether or not code runs.",
+      "2": "False. Premium and Dedicated plans bill for instances, not per execution.",
+      "3": "False. The Premium plan keeps at least one instance warm at all times, and you pay for it.",
+      "4": "False. Functions on Flex Consumption or Consumption is the classic pay-per-execution service."
+    },
+    "trap": "\"Functions = billed per execution\" is only true on the serverless (consumption) plans.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "cc-svl-011",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "single",
+    "stem": "Which of the following is **NOT** a characteristic of serverless computing?",
+    "options": [
+      "The cloud provider allocates and provisions the servers that run your code.",
+      "Code runs in response to events, such as an HTTP request or a new queue message.",
+      "You're billed for the compute your code consumes while it runs.",
+      "You must configure autoscale rules before the application can handle more load.",
+      "Instances are ephemeral: they exist only as long as needed to handle the work."
+    ],
+    "answer": 3,
+    "explanation": "Serverless scales automatically, and you don't configure autoscale rules. Configuring autoscale is a characteristic of classic PaaS (for example App Service) or of VM Scale Sets.",
+    "breakdown": {
+      "0": "True of serverless. The provider provisions and manages the servers, not you.",
+      "1": "True of serverless. It's event-driven.",
+      "2": "True of serverless. You pay per execution and consumption.",
+      "3": "NOT serverless, so this is the answer. Configuring autoscale is what you do with PaaS or VM Scale Sets.",
+      "4": "True of serverless. Instances are ephemeral."
+    },
+    "trap": "Serverless means YOU don't allocate or provision servers and you don't configure scaling.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-012",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Event Grid, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Event Grid can route an event from Azure Blob Storage to an Azure function.",
+      "Event Grid is mainly designed to ingest millions of telemetry events per second for big-data stream analytics.",
+      "Event Grid is billed based on the operations it performs (pay per use)."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Event Grid routes discrete events from sources (Blob Storage, resource groups, custom apps…) to handlers (Functions, Logic Apps, webhooks…). High-volume telemetry streaming is the job of Event Hubs. Like Functions, Event Grid is pay per use.",
+    "breakdown": {
+      "0": "Yes. Blob Storage is a common event source and Functions a common event handler.",
+      "1": "No. That describes Azure Event Hubs (the streaming one). Event Grid is the reactive event router.",
+      "2": "Yes. You pay per operation, not for idle capacity."
+    },
+    "trap": "Event Grid = react to discrete events; Event Hubs = stream telemetry; Service Bus = enterprise messages.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#azure-event-grid",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "cc-svl-013",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "hotspot",
+    "stem": "Both PaaS and serverless let developers focus on code without managing servers. Compared with PaaS, serverless gives you ___ control over the deployment environment, and scaling is ___.",
+    "blanks": [
+      [
+        "more",
+        "less",
+        "the same amount of"
+      ],
+      [
+        "configured by you with autoscale rules",
+        "handled automatically by the platform",
+        "limited to vertical scaling (scale up)"
+      ]
+    ],
+    "answer": [
+      1,
+      1
+    ],
+    "explanation": "PaaS: more control over the environment, but you configure autoscale. Serverless: less control, the platform scales automatically (even to zero), and code runs only when invoked.",
+    "breakdown": {
+      "0": "less: the platform decides instance sizes and placement.",
+      "1": "handled automatically by the platform: no autoscale rules to configure."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless-vs-paas",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svl-014",
+    "domain": "cloud-concepts",
+    "topic": "serverless",
+    "type": "single",
+    "stem": "Every night at 02:00, new customer records must be copied from Salesforce into an Azure SQL database, and a summary must be emailed through Office 365. The business analysts who will maintain the process don't write code. You need a serverless solution that uses prebuilt connectors. What should you use?",
+    "options": [
+      "Azure Functions",
+      "Azure Automation runbooks",
+      "Azure Event Grid",
+      "Azure Logic Apps"
+    ],
+    "answer": 3,
+    "explanation": "Logic Apps schedules, automates and orchestrates workflows with a visual designer and a gallery of prebuilt connectors (Salesforce, SQL, Office 365…). A recurrence trigger handles the nightly schedule, with no code required.",
+    "breakdown": {
+      "0": "Functions can run on a timer, but you have to write the integration code. Not suitable for non-developers.",
+      "1": "Automation runbooks can be scheduled, but they're PowerShell/Python scripts (code) without the connector gallery.",
+      "2": "Event Grid routes events. It doesn't run scheduled workflows or move data between apps.",
+      "3": "Correct. Scheduled, no-code orchestration with prebuilt connectors is Logic Apps."
+    },
+    "trap": "\"Connectors\", \"orchestrate\" or \"no code\" means Logic Apps; \"custom code\" means Functions.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#serverless",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-013",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "Microsoft buys servers, power and network bandwidth in enormous volumes and runs highly automated datacenters, so it can offer compute at a lower cost per unit than most companies could achieve on their own. Which concept does this describe?",
+    "options": [
+      "Elasticity",
+      "The consumption-based model",
+      "Economies of scale",
+      "Capital expenditure"
+    ],
+    "answer": 2,
+    "explanation": "Economies of scale is the ability to do things more efficiently, or at a lower cost per unit, when operating at a larger scale. Cloud providers pass part of those savings on to customers.",
+    "breakdown": {
+      "0": "Elasticity is about automatically adding and removing resources as demand changes, not about unit cost.",
+      "1": "The consumption-based model is about paying only for what you use. It describes how you're billed, not why the provider's costs are lower.",
+      "2": "Correct. A lower cost per unit because of large scale is economies of scale.",
+      "3": "CapEx is up-front spending on physical infrastructure, which is what the customer avoids in the cloud."
+    },
+    "trap": "\"Lower cost per unit because of scale\" is economies of scale, not \"pay for what you use\".",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#economies-of-scale",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-014",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "yesno",
+    "stem": "For each of the following statements about pricing models, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "With a fixed-price model, you pay only for the resources you actually use.",
+      "A fixed-price model makes your cloud costs more predictable.",
+      "With consumption-based pricing, it's impossible to forecast your monthly costs."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "Fixed-price: you pay a set amount whether or not you use the resources, which gives predictable costs. Consumption-based: you pay only for what you use, and you can still forecast costs with tools such as the pricing calculator and Microsoft Cost Management (cost predictability).",
+    "breakdown": {
+      "0": "No. Paying only for what you use is the consumption-based model. Fixed-price means you pay whether you use the resources or not.",
+      "1": "Yes. A fixed price is known in advance.",
+      "2": "No. Variable doesn't mean unpredictable. Cost predictability via forecasting and Cost Management is a cloud benefit."
+    },
+    "trap": "Don't swap the definitions: consumption = pay for what you use; fixed = pay whether you use it or not.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-vs-fixed-price",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-015",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "hotspot",
+    "stem": "A company buys servers for its on-premises datacenter, sized for the capacity it **expects** to need over the next five years. This purchase is an example of ___. If the company **underestimates** the capacity it needs, ___.",
+    "blanks": [
+      [
+        "operational expenditure (OpEx)",
+        "capital expenditure (CapEx)",
+        "a consumption-based cost"
+      ],
+      [
+        "it pays for infrastructure that sits idle",
+        "its applications can suffer degraded performance until more hardware is ordered, installed and provisioned",
+        "extra capacity is added automatically at no extra cost"
+      ]
+    ],
+    "answer": [
+      1,
+      1
+    ],
+    "explanation": "Buying servers is up-front spending on physical infrastructure, which is capital expenditure (CapEx). With a traditional datacenter you must estimate future needs in advance. Overestimate, and you pay for infrastructure that sits idle. Underestimate, and your applications suffer degraded performance, and fixing it means ordering, installing and provisioning more hardware, power and cooling. In the cloud (OpEx, consumption-based) you adjust resources to actual demand instead.",
+    "breakdown": {
+      "0": "capital expenditure (CapEx): physical infrastructure bought up front. OpEx is ongoing spending on services, and consumption-based is the cloud's pay-as-you-go model.",
+      "1": "Degraded performance until more hardware arrives. \"Idle infrastructure\" is what happens when you OVERestimate. Automatic extra capacity is a cloud feature (autoscale), not something an on-premises datacenter gives you for free."
+    },
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-model",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "Overestimate → idle, wasted capacity. Underestimate → degraded performance. They're easy to swap."
+  },
+  {
+    "id": "cc-price-016",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "Which of the following is **NOT** an example of consumption-based billing in Azure?",
+    "options": [
+      "Virtual machine compute billed by the second while the VM is running",
+      "Blob Storage billed per GB stored per month",
+      "Azure Functions on the Flex Consumption plan billed per execution",
+      "A three-year reservation that you pay for whether or not the VM runs"
+    ],
+    "answer": 3,
+    "explanation": "Consumption-based billing means paying per unit consumed: time, capacity, storage or executions. A reservation is a commitment you pay for whether or not you use it, which makes it a fixed-price model.",
+    "breakdown": {
+      "0": "Consumption-based: pay per unit of time while running.",
+      "1": "Consumption-based: pay per unit of storage.",
+      "2": "Consumption-based: pay per execution.",
+      "3": "NOT consumption-based, so this is the answer. A reservation is a fixed commitment you pay whether you use it or not."
+    },
+    "trap": "Reservations save money but are a commitment (fixed-price), not pay-for-what-you-use.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-vs-fixed-price",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-price-017",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "match",
+    "stem": "Match each description to the correct term. Each term may be used once, more than once, or not at all.",
+    "items": [
+      "Paying a set amount for resources whether or not you use them",
+      "Spending money on physical infrastructure up front",
+      "A lower cost per unit because the provider operates at massive scale",
+      "Paying only for the resources you actually use",
+      "Ongoing spending on services, billed as you go"
+    ],
+    "options": [
+      "Capital expenditure (CapEx)",
+      "Operational expenditure (OpEx)",
+      "Economies of scale",
+      "Fixed-price model",
+      "Consumption-based model",
+      "Elasticity"
+    ],
+    "answer": [
+      3,
+      0,
+      2,
+      4,
+      1
+    ],
+    "explanation": "Fixed-price = pay whether used or not. CapEx = physical infrastructure up front. Economies of scale = lower unit cost at scale. Consumption-based = pay for what you use. OpEx = ongoing spending, billed as you go. Elasticity (automatic scaling) doesn't match any item.",
+    "breakdown": {
+      "0": "Fixed-price model: predictable cost, but you pay even when idle.",
+      "1": "CapEx: up-front physical infrastructure (on-premises datacenters).",
+      "2": "Economies of scale: the provider's unit cost drops as scale grows.",
+      "3": "Consumption-based model: pay per unit consumed.",
+      "4": "OpEx: spend now and get billed as you go (cloud consumption)."
+    },
+    "trap": "Consumption-based (a pricing model) and OpEx (an accounting category) belong together but aren't the same term.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-model",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-price-018",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "multi",
+    "stem": "According to Microsoft, the cloud's pay-as-you-go pricing model helps you with which **three** of the following? Each correct answer presents part of the solution. Select three.",
+    "options": [
+      "Plan and manage operating costs",
+      "Run infrastructure more efficiently",
+      "Scale as workload needs change",
+      "Eliminate operational expenditure",
+      "Guarantee an identical bill every month"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Microsoft Learn says pay-as-you-go helps you plan and manage operating costs, run infrastructure more efficiently, and scale as workload needs change.",
+    "breakdown": {
+      "0": "Correct. One of Microsoft's three listed benefits.",
+      "1": "Correct. One of Microsoft's three listed benefits.",
+      "2": "Correct. One of Microsoft's three listed benefits.",
+      "3": "Wrong. Pay-as-you-go IS operational expenditure. It replaces CapEx, not OpEx.",
+      "4": "Wrong. The bill varies with usage. An identical bill would come from a fixed-price model."
+    },
+    "trap": "Cloud turns CapEx into OpEx. It doesn't eliminate OpEx.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#cloud-pricing-models",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-019",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Economies of scale let a cloud provider offer services at a lower cost per unit than most organizations could achieve on their own.",
+      "Moving workloads from an on-premises datacenter to the public cloud shifts spending from operational expenditure to capital expenditure.",
+      "With pay-as-you-go cloud pricing, the cloud provider maintains the underlying power, cooling, hardware and networking."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Providers operate at massive scale, so their unit costs are lower and part of the saving is passed on. Moving to the cloud shifts spending from CapEx to OpEx, not the other way round. The provider maintains the physical infrastructure.",
+    "breakdown": {
+      "0": "Yes. That's the definition of economies of scale.",
+      "1": "No. It's reversed: the cloud moves you from CapEx (buying hardware) to OpEx (paying as you go).",
+      "2": "Yes. Microsoft maintains the infrastructure so you can focus on business problems."
+    },
+    "trap": "Read the direction carefully: on-prem to cloud is CapEx to OpEx.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#economies-of-scale",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-price-020",
+    "domain": "cloud-concepts",
+    "topic": "consumption-pricing",
+    "type": "single",
+    "stem": "A company is comparing a fixed-price commitment with consumption-based pricing for a workload whose usage varies a lot from month to month. What is the main disadvantage of the fixed-price option for this workload?",
+    "options": [
+      "The company may pay for capacity it doesn't use.",
+      "The company's costs become harder to predict.",
+      "The company must purchase physical hardware up front.",
+      "The workload can no longer be scaled in Azure."
+    ],
+    "answer": 0,
+    "explanation": "With fixed-price, you pay a set amount whether or not you use the resources. For a highly variable workload, that means paying for idle capacity in quiet months. Predictability is the advantage of fixed-price, not the disadvantage.",
+    "breakdown": {
+      "0": "Correct. You pay whether or not you use it, so a variable workload wastes money in quiet periods.",
+      "1": "Wrong. Fixed-price makes costs MORE predictable. That's its main advantage.",
+      "2": "Wrong. A fixed-price cloud commitment (such as a reservation) is still OpEx, with no hardware purchase.",
+      "3": "Wrong. A pricing commitment doesn't stop you scaling. Extra usage is simply billed at pay-as-you-go rates."
+    },
+    "trap": "Fixed-price: advantage = predictable; disadvantage = paying for unused capacity.",
+    "noteLink": "/notes/1-cloud-concepts/cloud-computing#consumption-based-vs-fixed-price",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-013",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "Previously, adding servers for a new project took six weeks of ordering, racking and configuring hardware. After moving to Azure, an administrator can deploy a scale set of 50 virtual machines in a few minutes and delete it just as fast when the project ends. Which cloud benefit does this describe?",
+    "options": [
+      "Elasticity",
+      "Agility",
+      "High availability",
+      "Fault tolerance"
+    ],
+    "answer": 1,
+    "explanation": "Agility is the speed and ease of allocating and deallocating resources: vast amounts of compute can be provisioned in minutes. The key is that a person can provision or remove resources quickly, not that the system scales by itself.",
+    "breakdown": {
+      "0": "Elasticity is the system adding and removing resources automatically with demand. Here an admin deploys on purpose.",
+      "1": "Correct. Provisioning and deprovisioning quickly (minutes instead of weeks) is agility.",
+      "2": "High availability is about keeping a service up and running, not about deployment speed.",
+      "3": "Fault tolerance is surviving component failures."
+    },
+    "trap": "An admin deploying fast is agility. Automatic scaling with demand is elasticity.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#agility",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-ben-014",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "match",
+    "stem": "Match each scenario to the concept it demonstrates. Each concept may be used once, more than once, or not at all.",
+    "items": [
+      "A power supply fails in one server, but the workload continues without interruption",
+      "After a flood destroys a datacenter, the workload is restored in another Azure region",
+      "A web app stays reachable 99.99% of the time by running several load-balanced instances",
+      "VM instances are added automatically when CPU usage passes 70% and removed when it drops"
+    ],
+    "options": [
+      "Fault tolerance",
+      "High availability",
+      "Disaster recovery",
+      "Elasticity",
+      "Agility"
+    ],
+    "answer": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "explanation": "Fault tolerance handles component-level failures. High availability keeps the service up (service level). Disaster recovery recovers from losing a whole site (datacenter or region). Automatic scale-out and scale-in with demand is elasticity. Agility isn't used.",
+    "breakdown": {
+      "0": "Fault tolerance: a single component (the power supply) failed.",
+      "1": "Disaster recovery: a whole site was lost, so you recover in another region.",
+      "2": "High availability: the service stays up and reachable, backed by an uptime target.",
+      "3": "Elasticity: automatic scaling in both directions."
+    },
+    "trap": "Component means fault tolerance, service means HA, site means DR.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#fault-tolerance-vs-high-availability-vs-disaster-recovery",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-015",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "hotspot",
+    "stem": "Fault tolerance deals with failures at the ___ level, whereas disaster recovery deals with failures at the ___ level, such as the loss of an entire datacenter or region.",
+    "blanks": [
+      [
+        "service",
+        "component",
+        "site"
+      ],
+      [
+        "site",
+        "service",
+        "component"
+      ]
+    ],
+    "answer": [
+      1,
+      0
+    ],
+    "explanation": "Fault tolerance handles component failures (power, network, hardware). High availability is about service-level failures. Disaster recovery handles site failures: a whole datacenter or region.",
+    "breakdown": {
+      "0": "component: individual parts such as power supplies, disks, NICs or servers.",
+      "1": "site: a physical location (datacenter or region) lost to fire, flood or a long outage."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#fault-tolerance-vs-high-availability-vs-disaster-recovery",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "A component fails = fault tolerance. The service must stay up = high availability. A whole datacenter or region is lost = disaster recovery."
+  },
+  {
+    "id": "cc-ben-016",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "multi",
+    "stem": "According to the Azure Well-Architected Framework, reliability consists of which **two** principles? Each correct answer presents part of the solution. Select two.",
+    "options": [
+      "Resiliency",
+      "Availability",
+      "Elasticity",
+      "Agility",
+      "Predictability"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Reliability has two principles: resiliency (return the application to a fully functioning state after a failure) and availability (provide consistent access to the application).",
+    "breakdown": {
+      "0": "Correct. Resiliency means recovering to a fully working state after a failure.",
+      "1": "Correct. Availability means consistent access to the workload.",
+      "2": "Elasticity is automatic scaling. It's a separate cloud benefit.",
+      "3": "Agility is how fast you can provision resources. It's a separate benefit.",
+      "4": "Predictability (cost and performance) is a separate benefit."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#reliability",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-ben-017",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "An availability of 99.999% is commonly called \"five nines\".",
+      "A system that is running (has uptime) is always available to its users.",
+      "A service with a 99.9% SLA can be unavailable for about 8.76 hours per month without breaching the SLA."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "Availability is expressed as a number of 9s. Uptime only measures how long a system is running. A running server can still be unusable, for example if the network in front of it fails. 8.76 hours is the YEARLY downtime allowed at 99.9%. The monthly figure is about 43 minutes.",
+    "breakdown": {
+      "0": "Yes. Five 9s = 99.999% (about 26 seconds per month).",
+      "1": "No. Uptime and availability are often used interchangeably, but a running system isn't necessarily reachable or usable.",
+      "2": "No. 8.76 hours is per YEAR. Per month, 99.9% allows about 43 minutes (43.2 for a 30-day month)."
+    },
+    "trap": "Watch the time unit: 8.76 h/year vs ~43 min/month for 99.9%.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#high-availability",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-018",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "To give a web app more CPU and memory, you change its Azure App Service plan from a Standard tier SKU to a Premium tier SKU. The number of instances stays the same. What type of scaling is this?",
+    "options": [
+      "Scaling out (horizontal scaling)",
+      "Scaling up (vertical scaling)",
+      "Elasticity",
+      "Scaling in (horizontal scaling)"
+    ],
+    "answer": 1,
+    "explanation": "Choosing a bigger SKU or tier increases the capabilities (CPU, RAM) of the existing resource. That's vertical scaling, or scaling up. Horizontal scaling changes the number of instances.",
+    "breakdown": {
+      "0": "Scaling out adds instances, and the instance count didn't change.",
+      "1": "Correct. A bigger SKU or tier means scaling up (vertical).",
+      "2": "Elasticity is automatic scaling with demand. This was a manual tier change.",
+      "3": "Scaling in removes instances."
+    },
+    "trap": "SKU or tier means scale UP. Instance count means scale OUT or IN.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#scalability",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-019",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "All public IP addresses in a virtual network must be protected against DDoS attacks. The security team requires attack telemetry and alerting, access to the DDoS Rapid Response team during an attack, and cost protection for scale-out caused by an attack. What should you use?",
+    "options": [
+      "DDoS infrastructure protection, which is enabled by default",
+      "Azure DDoS IP Protection",
+      "Azure DDoS Network Protection",
+      "Azure Web Application Firewall (WAF)"
+    ],
+    "answer": 2,
+    "explanation": "DDoS Network Protection (formerly DDoS Protection Standard) is enabled per virtual network. It adds attack analytics, metrics and alerting, the DDoS Rapid Response team, and cost protection on top of the free default infrastructure protection.",
+    "breakdown": {
+      "0": "The free default protection doesn't include telemetry/alerting, Rapid Response or cost protection.",
+      "1": "IP Protection (per public IP) has the same core mitigation but NOT Rapid Response, cost protection or WAF discounts.",
+      "2": "Correct. Network Protection covers the whole VNet and includes Rapid Response and cost protection.",
+      "3": "A WAF protects web apps at layer 7. It doesn't provide DDoS Rapid Response or cost protection."
+    },
+    "trap": "Rapid Response plus cost protection means Network Protection, not IP Protection.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#azure-ddos-protection",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "cc-ben-020",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure DDoS protection, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure services receive DDoS infrastructure protection by default, at no extra cost.",
+      "The default DDoS infrastructure protection includes attack alerts and access to the DDoS Rapid Response team.",
+      "Azure DDoS Protection on its own protects web applications against layer 7 (HTTP) attacks."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "The default infrastructure protection is free and automatic. Telemetry, alerting and Rapid Response are features of the paid tiers (Rapid Response only in Network Protection). DDoS Protection works at layers 3 and 4, so layer 7 web attacks need a Web Application Firewall.",
+    "breakdown": {
+      "0": "Yes. Infrastructure-level protection (formerly called Basic) is always on and free.",
+      "1": "No. Alerting, telemetry and Rapid Response require a paid tier.",
+      "2": "No. DDoS Protection covers layers 3 and 4. Add a WAF for layer 7."
+    },
+    "trap": "Free = basic infrastructure protection only. The extras need a paid tier.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#azure-ddos-protection",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "cc-ben-021",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "Which term describes the rules, policies and guardrails that guide an organization's cloud operations so that it can secure data, manage risk, control costs and stay compliant?",
+    "options": [
+      "Manageability",
+      "Governance",
+      "Reliability",
+      "The Microsoft Cloud Adoption Framework"
+    ],
+    "answer": 1,
+    "explanation": "Governance is the set of rules and policies (guidance and guardrails) that guide cloud operations to ensure data security, manage risk, control costs and improve efficiency.",
+    "breakdown": {
+      "0": "Manageability is about managing resources (autoscale, templates, monitoring) and the tools you use (portal, CLI, APIs, PowerShell).",
+      "1": "Correct. Rules, policies and guardrails describe governance.",
+      "2": "Reliability is the ability to recover from failures and keep functioning.",
+      "3": "The CAF is guidance for adopting the cloud. It includes governance guidance, but it isn't the term for the rules themselves."
+    },
+    "trap": "The CAF contains governance guidance, but \"rules and guardrails\" is governance.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#security-and-governance",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-022",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "yesno",
+    "stem": "For each of the following statements about security in the cloud, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "IaaS gives the customer the most control, and also places the most security responsibility on the customer.",
+      "Moving a workload from IaaS to SaaS increases the customer's responsibility for patching the operating system.",
+      "Access control and encryption are ways to protect customer data in the cloud."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "More control comes with more security responsibility, so IaaS puts the most on the customer. Moving toward SaaS shifts OS patching to the provider. Customer data is protected with access control and encryption.",
+    "breakdown": {
+      "0": "Yes. This is the WHO of security: control and responsibility go together.",
+      "1": "No. It's the reverse. In SaaS (and PaaS), Microsoft patches the OS.",
+      "2": "Yes. These are the classic controls for protecting data (the WHAT of security)."
+    },
+    "noteLink": "/notes/1-cloud-concepts/benefits#the-what-and-who-of-security",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-023",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "hotspot",
+    "stem": "With consumption-based pricing, your monthly cloud costs can be ___ in advance by using tools such as the Azure pricing calculator and Microsoft Cost Management. Cost predictability is ___ of the predictability benefit.",
+    "blanks": [
+      [
+        "fixed and guaranteed",
+        "forecast",
+        "eliminated"
+      ],
+      [
+        "the only kind",
+        "one of two kinds"
+      ]
+    ],
+    "answer": [
+      1,
+      1
+    ],
+    "explanation": "Predictability means costs (and performance) can be forecast, not that they are fixed. Pay-as-you-go bills still vary with usage. Microsoft describes two kinds of predictability: performance predictability and cost predictability.",
+    "breakdown": {
+      "0": "forecast: only a fixed-price commitment makes a cost guaranteed in advance.",
+      "1": "one of two kinds: the other is performance predictability (autoscaling, load balancing)."
+    },
+    "trap": "Predictable doesn't mean fixed.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#predictability",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-024",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "single",
+    "stem": "What is the Microsoft Cloud Adoption Framework for Azure?",
+    "options": [
+      "An Azure service that evaluates resources and blocks non-compliant deployments",
+      "Guidance, best practices and tools to help create and implement the business and technology strategies needed to succeed in the cloud",
+      "A calculator that estimates the cost of Azure services before you deploy them",
+      "A role-based access control model for assigning permissions to Azure resources"
+    ],
+    "answer": 1,
+    "explanation": "The Cloud Adoption Framework (CAF) is guidance, not a deployable service. It contains documentation, best practices and tools for cloud strategy, planning, readiness, adoption, governance and management.",
+    "breakdown": {
+      "0": "That describes Azure Policy.",
+      "1": "Correct. The CAF is guidance and best practices for cloud adoption.",
+      "2": "That's the Azure pricing calculator.",
+      "3": "That's Azure RBAC."
+    },
+    "trap": "The CAF is guidance you read, not a service you deploy.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#cloud-adoption-framework-caf",
+    "difficulty": 1,
+    "source": "notes"
+  },
+  {
+    "id": "cc-ben-025",
+    "domain": "cloud-concepts",
+    "topic": "benefits",
+    "type": "multi",
+    "stem": "Which **two** scenarios are examples of **elasticity**? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "VM instances are added automatically when CPU usage passes 70% and removed when it drops below 30%",
+      "Serverless function instances scale out automatically during a sudden traffic spike and back to zero afterwards",
+      "An administrator deploys a scale set of 10 VMs in a few minutes",
+      "An administrator manually resizes a VM to a larger SKU",
+      "A workload is replicated to a second region for disaster recovery"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Elasticity means resources grow and shrink automatically and quickly with demand, in both directions. Fast manual deployment is agility. Manually resizing to a bigger SKU is vertical scaling. A second region for DR is about reliability and disaster recovery.",
+    "breakdown": {
+      "0": "Correct. Automatic scale-out and scale-in based on demand.",
+      "1": "Correct. Automatic scaling with spikes, back to zero.",
+      "2": "Agility: a person provisions quickly, not automatic scaling with demand.",
+      "3": "Vertical scaling (scale up). Manual, not elastic.",
+      "4": "Disaster recovery / reliability, not elasticity."
+    },
+    "trap": "Elasticity must be AUTOMATIC and in BOTH directions.",
+    "noteLink": "/notes/1-cloud-concepts/benefits#elasticity-and-autoscale",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-008",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "single",
+    "stem": "A company wants a low-cost disaster recovery solution. It doesn't want to pay for a fully running second datacenter. Instead, replicated virtual machines must spin up automatically in Azure only when a disaster occurs, and shut down afterwards. Which cloud service type does this approach use?",
+    "options": [
+      "Software as a service (SaaS)",
+      "Platform as a service (PaaS)",
+      "Infrastructure as a service (IaaS)",
+      "A private cloud"
+    ],
+    "answer": 2,
+    "explanation": "IaaS-based disaster recovery gives significant cost savings. You get push-button, automated VM spin-up and shutdown when needed, instead of running a duplicate datacenter. Azure Site Recovery is the Azure service for this.",
+    "breakdown": {
+      "0": "SaaS is a finished application you use. It doesn't run your replicated VMs.",
+      "1": "PaaS hosts your application on a managed platform. Here the unit being recovered is the VM, which is IaaS.",
+      "2": "Correct. Disaster recovery with VMs is a classic IaaS use case.",
+      "3": "A private cloud is a deployment model, not a service type. And here the VMs run in Azure (public)."
+    },
+    "trap": "\"Private cloud\" is a cloud model. It's never the answer to \"which service type\".",
+    "noteLink": "/notes/1-cloud-concepts/service-types#infrastructure-as-a-service-iaas",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-009",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "match",
+    "stem": "Match each scenario to the most appropriate cloud service type. Each option may be used once, more than once, or not at all.",
+    "items": [
+      "Developers build an app from built-in software components, with scalability and high availability already included",
+      "Data analysts use managed tools to mine company data and predict sales outcomes",
+      "IT extends the on-premises datacenter by adding VMs to a virtual network connected to the office",
+      "Staff use a hosted expense-tracking application; IT only configures which features are enabled",
+      "A team deploys and deletes test servers every day and needs full access to the operating system"
+    ],
+    "options": [
+      "IaaS",
+      "PaaS",
+      "SaaS",
+      "Hybrid cloud"
+    ],
+    "answer": [
+      1,
+      1,
+      0,
+      2,
+      0
+    ],
+    "explanation": "PaaS use cases: development framework and analytics/BI. IaaS use cases: extending the datacenter, and test and development with full OS control. SaaS: finished apps such as expense tracking, where you only configure features. 'Hybrid cloud' is a cloud model, not a service type.",
+    "breakdown": {
+      "0": "PaaS: development framework, where the built-in features reduce coding.",
+      "1": "PaaS: analytics and business intelligence.",
+      "2": "IaaS: extending your datacenter to the cloud with VMs. The overall setup is hybrid, but the service type is IaaS.",
+      "3": "SaaS: a finished application where the customer only configures features.",
+      "4": "IaaS: test and development with full OS access."
+    },
+    "trap": "\"Hybrid cloud\" is the unused decoy. It's a cloud model, not a service type.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#side-by-side-comparison",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-svc-010",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "multi",
+    "stem": "In the technology-stack view of the shared responsibility model, which **three** layers does the customer manage in IaaS but NOT in PaaS? Each correct answer presents part of the solution. Select three.",
+    "options": [
+      "Runtime",
+      "Middleware",
+      "Operating system",
+      "Data",
+      "Applications",
+      "Virtualization"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "In IaaS the customer manages applications, data, runtime, middleware and the OS. In PaaS the customer manages only applications and data. The layers that move to the provider when you go from IaaS to PaaS are therefore runtime, middleware and the operating system.",
+    "breakdown": {
+      "0": "Correct. Customer-managed in IaaS, provider-managed in PaaS.",
+      "1": "Correct. Customer-managed in IaaS, provider-managed in PaaS.",
+      "2": "Correct. Customer-managed in IaaS, provider-managed in PaaS.",
+      "3": "The customer manages data in BOTH IaaS and PaaS (and SaaS).",
+      "4": "The customer manages applications in BOTH IaaS and PaaS.",
+      "5": "Virtualization is provider-managed in BOTH IaaS and PaaS."
+    },
+    "trap": "IaaS: you manage the OS, middleware and runtime. PaaS: Microsoft does. Applications and data stay yours in both.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#the-classic-stack-view-9-layers",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-011",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "yesno",
+    "stem": "For each of the following statements about software as a service (SaaS), select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "In SaaS, responsibility for the customer's data is shared between the customer and the cloud provider.",
+      "In SaaS, the cloud provider is responsible for the management, operation and availability of the application.",
+      "In SaaS, the customer is responsible for applying updates to the application."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "In SaaS the provider runs, updates and keeps the application available, and the customer only configures features. Data remains 100% the customer's responsibility in every service type. What's shared in SaaS is the identity and directory infrastructure, not the data.",
+    "breakdown": {
+      "0": "No. Data is always the customer's responsibility. Identity infrastructure is what's shared.",
+      "1": "Yes. Management, operation and availability are the provider's job.",
+      "2": "No. The provider updates the application. The customer just configures features."
+    },
+    "trap": "\"Shared\" in SaaS refers to identity infrastructure, never data.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#software-as-a-service-saas",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-012",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "hotspot",
+    "stem": "In platform as a service (PaaS), the customer is responsible for ___, while the cloud provider manages ___.",
+    "blanks": [
+      [
+        "the operating system and runtime",
+        "deploying and managing the application",
+        "only the physical datacenter"
+      ],
+      [
+        "the hardware, operating system and runtime",
+        "only the physical hardware",
+        "the application code"
+      ]
+    ],
+    "answer": [
+      1,
+      0
+    ],
+    "explanation": "In PaaS the customer deploys and manages the application (and its data). The provider manages the hardware, the operating system, the runtime and the platform's configuration.",
+    "breakdown": {
+      "0": "deploying and managing the application: the OS and runtime belong to the provider in PaaS.",
+      "1": "the hardware, operating system and runtime: \"only the physical hardware\" would describe IaaS."
+    },
+    "noteLink": "/notes/1-cloud-concepts/service-types#platform-as-a-service-paas",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-013",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "single",
+    "stem": "Which of the following is **NOT** an example of platform as a service (PaaS)?",
+    "options": [
+      "Azure SQL Database",
+      "Azure App Service",
+      "Azure API Management",
+      "SQL Server installed on an Azure virtual machine"
+    ],
+    "answer": 3,
+    "explanation": "Azure SQL Database, App Service and API Management are managed platforms (PaaS). SQL Server installed on a VM is IaaS, because you manage the VM's operating system and the SQL Server installation yourself.",
+    "breakdown": {
+      "0": "PaaS: a fully managed database engine.",
+      "1": "PaaS: managed web hosting.",
+      "2": "PaaS: a managed API gateway platform.",
+      "3": "NOT PaaS, so this is the answer. Running SQL Server on a VM is IaaS."
+    },
+    "trap": "Same software, different service type: SQL on a VM is IaaS, Azure SQL Database is PaaS.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#platform-as-a-service-paas",
+    "difficulty": 2,
+    "source": "notes",
+    "pool": "exam"
+  },
+  {
+    "id": "cc-svc-014",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "By definition, a hybrid cloud must include infrastructure as a service (IaaS).",
+      "Infrastructure as a service (IaaS) can be delivered from a private cloud.",
+      "A company can use SaaS and IaaS from the same public cloud provider at the same time."
+    ],
+    "answer": [
+      false,
+      true,
+      true
+    ],
+    "explanation": "Service types (IaaS/PaaS/SaaS) and cloud models (public/private/hybrid) are independent. Hybrid is defined as public + private, connected. Many hybrid setups start with IaaS, but it isn't part of the definition. IaaS can run in a private cloud, and a company can mix service types from one provider.",
+    "breakdown": {
+      "0": "No. \"Hybrid includes IaaS\" is a rule of thumb, not Microsoft's definition. Hybrid can use PaaS too.",
+      "1": "Yes. VMs in your own or a dedicated hosted datacenter are IaaS in a private cloud.",
+      "2": "Yes. For example, Microsoft 365 (SaaS) and Azure VMs (IaaS) together."
+    },
+    "trap": "Service type and cloud model are separate axes.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#service-types-across-cloud-models",
+    "difficulty": 3,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-015",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "single",
+    "stem": "A company runs its own email servers. Email is important, but it isn't core to the company's purpose, and management wants IT staff to focus on revenue-generating projects instead. You need to provide email while minimizing administrative effort. What should you recommend?",
+    "options": [
+      "Install Exchange Server on Azure virtual machines",
+      "Move to Microsoft 365 (Exchange Online)",
+      "Build a custom mail application on Azure App Service",
+      "Run the existing mail servers in an Azure VMware Solution private cloud"
+    ],
+    "answer": 1,
+    "explanation": "SaaS lets companies securely and reliably outsource important utility functions that aren't core to their purpose, such as email, so they can focus on revenue generation. Microsoft 365 needs the least administration of the options.",
+    "breakdown": {
+      "0": "IaaS. You'd still patch and manage the OS and Exchange, which is a lot of admin effort.",
+      "1": "Correct. SaaS needs the least management, and the provider runs and maintains the service.",
+      "2": "PaaS. You'd have to develop and maintain a custom application, which takes even more effort.",
+      "3": "Still IaaS-level management of your own servers, just in a different location."
+    },
+    "trap": "\"Not core to the business\" + \"minimize admin effort\" means SaaS.",
+    "noteLink": "/notes/1-cloud-concepts/service-types#software-as-a-service-saas",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "cc-svc-016",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "hotspot",
+    "stem": "Cloud features such as scalability, high availability and multi-tenant capability are built into ___ development frameworks. The main benefit of this is ___.",
+    "blanks": [
+      [
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ],
+      [
+        "reduced developer effort and higher solution quality",
+        "full control of the operating system",
+        "no customer responsibility for data"
+      ]
+    ],
+    "answer": [
+      1,
+      0
+    ],
+    "explanation": "In the PaaS development-framework use case, developers build on built-in components with scalability, high availability and multi-tenancy included. That reduces coding effort and increases solution quality.",
+    "breakdown": {
+      "0": "PaaS: IaaS leaves you to build that yourself on VMs, and SaaS isn't a development platform.",
+      "1": "reduced developer effort and higher solution quality: full OS control is IaaS, and data is never the provider's responsibility."
+    },
+    "noteLink": "/notes/1-cloud-concepts/service-types#platform-as-a-service-paas",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "PaaS development framework = built-in components for scaling, availability and multi-tenancy, so you write less code."
+  },
+  {
+    "id": "cc-svc-017",
+    "domain": "cloud-concepts",
+    "topic": "service-types",
+    "type": "multi",
+    "stem": "Which **two** are typical use cases for platform as a service (PaaS)? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "A development framework that developers can build upon to create or customize cloud-based applications",
+      "Analytics or business intelligence tools to analyze and mine data",
+      "Lift-and-shift migration of existing servers without changes",
+      "Email and messaging for all employees",
+      "Extending an on-premises datacenter with additional virtual machines"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Microsoft's two classic PaaS scenarios are a development framework and analytics/business intelligence. Lift-and-shift and extending the datacenter are IaaS. Email and messaging is SaaS.",
+    "breakdown": {
+      "0": "Correct. This is the PaaS development framework scenario.",
+      "1": "Correct. This is the PaaS analytics/BI scenario.",
+      "2": "IaaS: you move the VMs as they are.",
+      "3": "SaaS: for example, Microsoft 365.",
+      "4": "IaaS: adding VMs to a connected virtual network."
+    },
+    "noteLink": "/notes/1-cloud-concepts/service-types#platform-as-a-service-paas",
+    "difficulty": 2,
+    "source": "notes",
+    "trap": "PaaS = development framework + analytics/BI. Lift-and-shift = IaaS. Email and messaging = SaaS."
+  }
+]

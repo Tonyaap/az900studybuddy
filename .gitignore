@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+/.vitepress
+docs/.vitepress/cache
+docs/.vitepress/dist
+
+# personal: exported progress and raw notes stay on your own computer
+progress*.json
+inbox/*
+!inbox/_template.md
+.claude/settings.local.json

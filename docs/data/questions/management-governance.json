@@ -1,0 +1,1848 @@
+[
+  {
+    "id": "mg-cost-001",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "single",
+    "stem": "Your company plans to deploy three virtual machines, an Azure SQL database and a storage account in West Europe next month. Before anything is deployed, management wants an **estimate of the monthly cost** of this solution. What should you use?",
+    "options": [
+      "The Azure pricing calculator",
+      "Microsoft Cost Management cost analysis",
+      "Azure Advisor",
+      "The Total Cost of Ownership (TCO) calculator"
+    ],
+    "answer": 0,
+    "explanation": "The pricing calculator estimates the cost of Azure services you plan to deploy. You pick products, region, tier and usage, and it calculates a monthly estimate. Nothing is provisioned and nothing is charged.",
+    "breakdown": {
+      "0": "Correct. It estimates the cost of Azure services before deployment.",
+      "1": "Cost analysis shows actual costs of resources you already run. Nothing is deployed yet, so it has nothing to show.",
+      "2": "Advisor gives recommendations on existing resources. It doesn't estimate a new solution.",
+      "3": "The TCO calculator compared on-premises costs with Azure costs (and has since been retired). There's no on-premises comparison here."
+    },
+    "trap": "\"Estimate\" + \"before deploying\" = pricing calculator. \"Actual spend\" = Cost Management.",
+    "noteLink": "/notes/3-management-governance/cost-management#the-pricing-calculator",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "mg-cost-002",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "single",
+    "stem": "The finance department asks for a report of how much each resource group **actually cost** during the previous three months, with a forecast for the rest of the year. What should you use?",
+    "options": [
+      "Azure pricing calculator",
+      "Microsoft Cost Management",
+      "Azure Advisor",
+      "Azure Monitor metrics"
+    ],
+    "answer": 1,
+    "explanation": "Cost analysis in Microsoft Cost Management shows actual, accumulated costs grouped by subscription, resource group, service, region or tag, and can forecast spending trends.",
+    "breakdown": {
+      "0": "The pricing calculator only produces estimates for planned resources. It has no access to your real spending.",
+      "1": "Correct. Cost analysis shows actual spend by resource group and forecasts.",
+      "2": "Advisor recommends ways to reduce cost but doesn't report historic spend per resource group.",
+      "3": "Azure Monitor metrics are performance telemetry (CPU, requests), not billing data."
+    },
+    "trap": "Advisor = how to save. Cost Management = what you spent.",
+    "noteLink": "/notes/3-management-governance/cost-management#cost-analysis",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "mg-costf-003",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "single",
+    "stem": "Which of the following data transfers is **most likely** to incur Azure data transfer (bandwidth) charges?",
+    "options": [
+      "Uploading 2 TB of on-premises backups into Azure Blob Storage in West Europe",
+      "Users in a branch office downloading 2 TB of reports from Azure Blob Storage in West Europe",
+      "Copying files from an on-premises server to an Azure virtual machine over the internet",
+      "An on-premises application sending telemetry to an Azure event hub"
+    ],
+    "answer": 1,
+    "explanation": "Inbound data transfer (data going into Azure datacenters) is generally free. Outbound data transfer (data leaving Azure datacenters) is charged, priced by billing zone. Downloading reports from Azure to users is outbound.",
+    "breakdown": {
+      "0": "Inbound (ingress) data is generally free. You pay for the storage capacity and transactions, not the inbound bandwidth.",
+      "1": "Correct. The data leaves Azure datacenters (egress), which is charged by billing zone.",
+      "2": "Data flows into Azure (inbound), which is generally free.",
+      "3": "Telemetry sent into Azure is inbound, which is generally free (you pay for the Event Hubs service itself)."
+    },
+    "trap": "Inbound = generally free. Outbound = charged.",
+    "noteLink": "/notes/3-management-governance/cost-management#network-traffic-and-billing-zones",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-tags-004",
+    "domain": "management-governance",
+    "topic": "tags",
+    "type": "single",
+    "stem": "You add the tag `CostCenter = 4410` to resource group RG1. A week later, cost reports show that the virtual machines **inside** RG1 have no `CostCenter` tag. You need resources in RG1 to automatically receive the resource group's `CostCenter` tag. What should you use?",
+    "options": [
+      "A resource lock on RG1",
+      "An Azure Policy assignment that inherits the tag from the resource group",
+      "Assign the Tag Contributor role on RG1",
+      "Nothing. Wait 24 hours for the tag to propagate to the resources"
+    ],
+    "answer": 1,
+    "explanation": "Resources don't inherit tags from their resource group or subscription. Azure Policy has built-in definitions (using the modify effect) that add or inherit a tag from the resource group, and a remediation task can fix existing resources.",
+    "breakdown": {
+      "0": "Locks prevent deletion or modification. They don't copy tags.",
+      "1": "Correct. Azure Policy (modify effect, e.g. \"Inherit a tag from the resource group\") can apply the tag to new resources and, with remediation, to existing ones.",
+      "2": "Tag Contributor lets someone manage tags manually. It doesn't make tags inherit.",
+      "3": "Tags are never propagated automatically, however long you wait."
+    },
+    "trap": "Tags are NOT inherited. RBAC, Policy and locks are.",
+    "noteLink": "/notes/3-management-governance/cost-management#tags-are-not-inherited",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-pol-005",
+    "domain": "management-governance",
+    "topic": "policy",
+    "type": "single",
+    "stem": "Your company must ensure that **no one, including subscription Owners**, can create Azure resources outside the **West Europe** and **North Europe** regions. What should you use?",
+    "options": [
+      "Azure role-based access control (Azure RBAC)",
+      "Azure Policy",
+      "A ReadOnly resource lock",
+      "Azure Advisor"
+    ],
+    "answer": 1,
+    "explanation": "Azure Policy controls what resources and configurations are allowed. The built-in Allowed locations policy with the deny effect blocks any deployment outside the listed regions, for every user regardless of role.",
+    "breakdown": {
+      "0": "RBAC controls who can perform actions. It can't restrict a resource property such as the region, and an Owner can do everything RBAC allows.",
+      "1": "Correct. Allowed locations (deny) applies to everyone and blocks non-compliant deployments.",
+      "2": "A ReadOnly lock blocks all changes, including legitimate deployments in the allowed regions. It isn't region-aware.",
+      "3": "Advisor recommends. It never blocks a deployment."
+    },
+    "trap": "Restricting WHAT (region, SKU, tag) is Policy. Restricting WHO is RBAC.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#azure-policy",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-lock-006",
+    "domain": "management-governance",
+    "topic": "locks",
+    "type": "single",
+    "stem": "You are an **Owner** of a subscription. You try to delete resource group RG1, which contains six resources. The operation fails, and you confirm that **none** of the six resources were deleted. What is the most likely cause?",
+    "options": [
+      "A Delete (CanNotDelete) lock is applied to one storage account in RG1",
+      "An Azure Policy assignment with the **audit** effect is assigned to RG1",
+      "RG1 has a tag `Environment = Production`",
+      "Azure Advisor has an open reliability recommendation for RG1"
+    ],
+    "answer": 0,
+    "explanation": "A Delete lock on any resource in a resource group blocks deletion of the whole resource group, even for Owners, and Azure doesn't do a partial delete. You must remove the lock first.",
+    "breakdown": {
+      "0": "Correct. One locked resource blocks the whole resource group delete, and no partial deletion happens.",
+      "1": "The audit effect only logs non-compliance. It never blocks an operation.",
+      "2": "Tags are metadata. They don't protect resources.",
+      "3": "Advisor recommendations are informational and never block operations."
+    },
+    "trap": "Locks beat RBAC: even an Owner must remove the lock first.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#lock-inheritance",
+    "difficulty": 3,
+    "source": "seed"
+  },
+  {
+    "id": "mg-lock-007",
+    "domain": "management-governance",
+    "topic": "locks",
+    "type": "single",
+    "stem": "User1 currently has no Azure roles. User1 must be able to **create and remove resource locks** in subscription Sub1, but must **not** be able to create, modify or delete any other resources. Which built-in role should you assign to User1?",
+    "options": [
+      "Owner",
+      "Contributor",
+      "User Access Administrator",
+      "Reader"
+    ],
+    "answer": 2,
+    "explanation": "Creating or deleting locks needs `Microsoft.Authorization/*` or `Microsoft.Authorization/locks/*`. Among the built-in roles, Owner and User Access Administrator have it. User Access Administrator can't create or modify resources, so it meets the requirement. (A custom role limited to `Microsoft.Authorization/locks/*` would be even tighter.)",
+    "breakdown": {
+      "0": "Owner can manage locks but can also create, modify and delete every resource. That breaks the requirement.",
+      "1": "Contributor can manage resources but explicitly can't perform `Microsoft.Authorization` write or delete actions, so it can't manage locks.",
+      "2": "Correct. It has `Microsoft.Authorization/*` but no rights to create or modify resources.",
+      "3": "Reader can only view. It can't create or remove locks."
+    },
+    "trap": "Contributor CANNOT create or remove locks. Only Owner and User Access Administrator can (built-in).",
+    "noteLink": "/notes/3-management-governance/governance-compliance#who-can-create-or-delete-locks",
+    "difficulty": 3,
+    "source": "seed",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-pur-008",
+    "domain": "management-governance",
+    "topic": "purview",
+    "type": "single",
+    "stem": "Your company stores data in Azure SQL Database, in on-premises SQL Server instances, and in Amazon S3 buckets. You need to create a **unified map of the data estate** that shows where **sensitive data** is stored and the **end-to-end lineage** of the data. What should you use?",
+    "options": [
+      "Azure Policy",
+      "Microsoft Purview",
+      "Azure Arc",
+      "Microsoft Defender for Cloud"
+    ],
+    "answer": 1,
+    "explanation": "Microsoft Purview is a family of data governance, risk and compliance solutions. Its unified data governance capabilities map on-premises, multicloud and SaaS data, classify sensitive data and show end-to-end lineage.",
+    "breakdown": {
+      "0": "Azure Policy governs Azure resource configurations (regions, SKUs, tags), not the data inside them.",
+      "1": "Correct. Data Map, classification and lineage across on-prem, multicloud (including Amazon S3) and SaaS.",
+      "2": "Azure Arc brings non-Azure servers, Kubernetes and SQL Server under Azure management. It doesn't build a data catalog with lineage.",
+      "3": "Defender for Cloud is cloud security posture management and threat protection, not data cataloging and lineage."
+    },
+    "trap": "Data discovery, classification and lineage = Purview. Resource rules = Policy.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#microsoft-purview",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-tools-009",
+    "domain": "management-governance",
+    "topic": "management-tools",
+    "type": "single",
+    "stem": "An administrator must run Azure PowerShell cmdlets from a shared library computer. **No software can be installed** on the computer, and only a web browser is available. What should the administrator use?",
+    "options": [
+      "Azure Cloud Shell",
+      "Azure PowerShell installed locally",
+      "The Azure CLI installed locally",
+      "The Azure portal dashboards"
+    ],
+    "answer": 0,
+    "explanation": "Cloud Shell is a browser-based, authenticated shell that needs no local installation. You can choose the PowerShell experience, which includes the Az PowerShell module.",
+    "breakdown": {
+      "0": "Correct. It runs in the browser, needs no install, supports PowerShell (and Bash), and is pre-authenticated.",
+      "1": "This requires installing the Az module, which isn't allowed.",
+      "2": "This requires installation, and it uses `az` commands rather than PowerShell cmdlets.",
+      "3": "The portal is a GUI. You can't run cmdlets from dashboards (although you can open Cloud Shell from the portal)."
+    },
+    "trap": "\"No installation\" + \"commands\" = Cloud Shell.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#azure-cloud-shell",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "mg-arc-010",
+    "domain": "management-governance",
+    "topic": "arc",
+    "type": "single",
+    "stem": "Your company runs Linux servers in its own datacenter and Windows servers in AWS. You need to **apply Azure Policy and Azure RBAC** to these servers and **view them in the Azure portal** alongside your Azure VMs, **without migrating** them. What should you use?",
+    "options": [
+      "Azure Migrate",
+      "Azure Arc",
+      "Azure Resource Manager templates",
+      "Azure Cloud Shell"
+    ],
+    "answer": 1,
+    "explanation": "Azure Arc projects non-Azure resources (servers, Kubernetes clusters, SQL Server, data services) into Azure Resource Manager. You can then manage them with Azure Policy, RBAC, tags, Azure Monitor and Defender for Cloud while they stay where they are.",
+    "breakdown": {
+      "0": "Azure Migrate moves workloads into Azure. The requirement says no migration.",
+      "1": "Correct. Arc extends Azure management and governance to on-premises and multicloud servers.",
+      "2": "ARM templates deploy Azure resources. They don't bring existing AWS or on-prem servers under Azure management.",
+      "3": "Cloud Shell is a browser shell for managing Azure resources. It doesn't make non-Azure servers manageable."
+    },
+    "trap": "Arc = manage it where it is. Migrate = move it to Azure.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#azure-arc",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-iac-011",
+    "domain": "management-governance",
+    "topic": "iac-arm",
+    "type": "single",
+    "stem": "Which Azure service **receives every request** to create, update or delete resources, whether it comes from the Azure portal, Azure PowerShell, the Azure CLI, the REST API or an SDK, and then forwards it to the appropriate Azure service?",
+    "options": [
+      "Azure Arc",
+      "Azure Resource Manager",
+      "Azure Cloud Shell",
+      "Azure Policy"
+    ],
+    "answer": 1,
+    "explanation": "Azure Resource Manager is the deployment and management service for Azure. Every tool sends its requests to ARM, which authenticates and authorizes them and sends them to the right resource provider. That is why all the tools give consistent results.",
+    "breakdown": {
+      "0": "Arc extends ARM management to non-Azure resources. It isn't the layer every request flows through.",
+      "1": "Correct. ARM is the single management layer behind the portal, CLI, PowerShell, REST and SDKs.",
+      "2": "Cloud Shell is one of the clients. Its commands also go through ARM.",
+      "3": "Azure Policy evaluates requests as part of ARM processing, but it isn't the management layer that receives and routes them."
+    },
+    "trap": "Azure Resource Manager is the SERVICE. An ARM template is a FILE.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#azure-resource-manager-arm",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-adv-012",
+    "domain": "management-governance",
+    "topic": "advisor",
+    "type": "single",
+    "stem": "You need a list of **personalized recommendations** that identify **underutilized virtual machines** that could be resized or shut down to **reduce costs**. What should you use?",
+    "options": [
+      "Azure Advisor",
+      "Microsoft Cost Management budgets",
+      "Azure pricing calculator",
+      "Azure Service Health"
+    ],
+    "answer": 0,
+    "explanation": "Azure Advisor analyzes your configuration and usage telemetry and gives recommendations in five categories. Its Cost category identifies idle or underutilized resources and suggests resizing, shutting down or buying reservations.",
+    "breakdown": {
+      "0": "Correct. Advisor's Cost category flags underutilized VMs.",
+      "1": "Budgets alert you when spending crosses a threshold. They don't identify which VM is underused.",
+      "2": "The pricing calculator estimates planned resources. It knows nothing about your current utilization.",
+      "3": "Service Health reports Azure platform issues and maintenance, not cost optimization."
+    },
+    "trap": "\"Recommendations\" = Advisor.",
+    "noteLink": "/notes/3-management-governance/monitoring#azure-advisor",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "mg-sh-013",
+    "domain": "management-governance",
+    "topic": "service-health",
+    "type": "single",
+    "stem": "You need to be **notified automatically** when Microsoft schedules **planned maintenance** or reports a **service issue** that affects the Azure services and regions **your subscription uses**. What should you configure?",
+    "options": [
+      "A metric alert in Azure Monitor",
+      "An alert in Azure Service Health",
+      "The Azure status page",
+      "An Azure Advisor recommendation digest"
+    ],
+    "answer": 1,
+    "explanation": "Service Health gives a personalized view of service issues, planned maintenance and health advisories for the services and regions you use. Service Health alerts notify you through action groups.",
+    "breakdown": {
+      "0": "Metric alerts watch your resources' telemetry (CPU, memory). They don't receive Microsoft's maintenance notices.",
+      "1": "Correct. Service Health alerts cover service issues, planned maintenance and health advisories for your services and regions.",
+      "2": "Azure status is a public, global page. It isn't personalized and doesn't send alerts (only an RSS feed).",
+      "3": "Advisor digests summarize best-practice recommendations, not platform incidents or maintenance."
+    },
+    "trap": "\"Planned maintenance\" + \"my services/regions\" = Service Health.",
+    "noteLink": "/notes/3-management-governance/monitoring#service-health",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-sh-014",
+    "domain": "management-governance",
+    "topic": "service-health",
+    "type": "single",
+    "stem": "A single virtual machine named VM7 was unreachable for 20 minutes last night. All other resources in the region worked normally. You need to determine whether the downtime was caused by an **Azure platform event** or by **an action in your environment**. What should you check first?",
+    "options": [
+      "Azure status",
+      "Resource Health for VM7",
+      "Azure Advisor",
+      "Microsoft Cost Management"
+    ],
+    "answer": 1,
+    "explanation": "Resource Health shows the current and past availability of an individual resource (Available, Unavailable, Degraded, Unknown) and whether an event was platform-initiated or user-initiated.",
+    "breakdown": {
+      "0": "Azure status shows widespread outages across all regions. A single VM issue won't appear there.",
+      "1": "Correct. It shows per-resource health history and the likely cause.",
+      "2": "Advisor gives best-practice recommendations, not an availability history.",
+      "3": "Cost Management deals with spending, not availability."
+    },
+    "trap": "One specific resource = Resource Health. Your services/regions = Service Health. Everyone = Azure status.",
+    "noteLink": "/notes/3-management-governance/monitoring#resource-health",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-mon-015",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "single",
+    "stem": "Users report that an online store is slow. The store runs on servers in your **on-premises datacenter**. You need to measure **request response times, failure rates and the performance of calls to the backend database**. What should you use?",
+    "options": [
+      "Azure Service Health",
+      "Application Insights",
+      "Azure Advisor",
+      "Resource Health"
+    ],
+    "answer": 1,
+    "explanation": "Application Insights, a feature of Azure Monitor, is APM for web apps. It tracks request rates, response times, failure rates and dependency calls, and works for apps in Azure, on-premises or in other clouds, through an SDK or agent.",
+    "breakdown": {
+      "0": "Service Health reports Azure platform issues. The app isn't even in Azure.",
+      "1": "Correct. Dependency tracking shows slow database calls, and the app can be hosted anywhere.",
+      "2": "Advisor recommends best practices for Azure resources. It doesn't trace application requests.",
+      "3": "Resource Health reports the availability of Azure resources, not app-level performance."
+    },
+    "trap": "Application Insights works for apps outside Azure too.",
+    "noteLink": "/notes/3-management-governance/monitoring#application-insights",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-mon-016",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "single",
+    "stem": "You collect performance and event data from 200 virtual machines in Azure Monitor. You need to **write queries** using **Kusto Query Language (KQL)** to find all VMs that logged a specific error in the last 24 hours. What should you use?",
+    "options": [
+      "Application Insights",
+      "Log Analytics",
+      "Azure Advisor",
+      "Azure Service Health"
+    ],
+    "answer": 1,
+    "explanation": "Log Analytics is the tool in the Azure portal for writing and running KQL queries against Azure Monitor Logs, stored in a Log Analytics workspace.",
+    "breakdown": {
+      "0": "Application Insights focuses on application telemetry (requests, dependencies, exceptions). The tool for KQL queries across VM logs is Log Analytics.",
+      "1": "Correct. Log Analytics is where you write and run KQL queries.",
+      "2": "Advisor shows recommendations and has no query editor.",
+      "3": "Service Health shows Azure platform events, not your VMs' logs."
+    },
+    "trap": "Query logs / KQL = Log Analytics. App performance = Application Insights.",
+    "noteLink": "/notes/3-management-governance/monitoring#log-analytics",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-cost-017",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "single",
+    "stem": "Before deciding whether to migrate, your CFO wants to compare the multi-year cost of running the **existing on-premises datacenter** (hardware, power, cooling, IT labor) with the cost of running the same workloads **in Azure**. Which tool was designed specifically for this comparison?",
+    "options": [
+      "The Azure pricing calculator",
+      "The Total Cost of Ownership (TCO) calculator",
+      "Microsoft Cost Management",
+      "Azure Advisor"
+    ],
+    "answer": 1,
+    "explanation": "The TCO calculator was built to compare on-premises infrastructure costs with Azure costs. Microsoft has since retired it and points customers to the Azure Migrate business case feature for migration TCO analysis. The pricing calculator only estimates the cost of Azure services.",
+    "breakdown": {
+      "0": "The pricing calculator estimates Azure services only. It doesn't model on-premises costs such as power and labor.",
+      "1": "Correct. The TCO calculator's purpose is an on-prem vs Azure comparison (now retired, replaced by the Azure Migrate business case).",
+      "2": "Cost Management analyzes actual Azure spending after deployment.",
+      "3": "Advisor recommends optimizations for existing Azure resources."
+    },
+    "trap": "On-prem vs Azure = TCO purpose (retired; today Azure Migrate business case). Azure-only estimate = pricing calculator.",
+    "noteLink": "/notes/3-management-governance/cost-management#pricing-calculator-vs-tco-calculator",
+    "difficulty": 2,
+    "source": "seed",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-cmp-018",
+    "domain": "management-governance",
+    "topic": "governance-compare",
+    "type": "single",
+    "stem": "A production Azure SQL logical server must be protected from **accidental deletion by any user, including administrators who hold the Owner role**. Administrators must still be able to change its configuration. What should you use?",
+    "options": [
+      "Assign administrators the Reader role",
+      "A Delete (CanNotDelete) resource lock",
+      "An Azure Policy with the **audit** effect",
+      "A tag named `DoNotDelete = true`"
+    ],
+    "answer": 1,
+    "explanation": "A Delete (CanNotDelete) lock lets authorized users read and modify the resource but blocks deletion for everyone, Owners included, until the lock is removed.",
+    "breakdown": {
+      "0": "Reader would stop administrators from changing the configuration, which they must still be able to do. And RBAC never protects against an Owner's mistake.",
+      "1": "Correct. It blocks deletion for all users and still allows modification.",
+      "2": "Audit only logs. It never blocks a delete.",
+      "3": "Tags are metadata with no enforcement."
+    },
+    "trap": "\"Accidental\" + \"even admins/Owners\" = lock. \"Still modify\" = CanNotDelete, not ReadOnly.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#rbac-vs-azure-policy-vs-resource-locks-vs-tags",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-costf-019",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "multi",
+    "stem": "Your company will run 20 Windows Server virtual machines in Azure **24/7 for the next three years**. The workload **must not be interrupted**. The company already owns Windows Server licenses with active **Software Assurance**. Which **two** options will reduce the cost of the VMs? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Purchase Azure Reservations for the VMs",
+      "Apply Azure Hybrid Benefit to the VMs",
+      "Deploy the VMs as Azure Spot Virtual Machines",
+      "Add a `CostCenter` tag to every VM",
+      "Place a Delete lock on the resource group"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Reservations give a discount for committing to specific capacity for one or three years, which suits stable 24/7 workloads. Azure Hybrid Benefit lets you reuse on-premises Windows Server licenses with Software Assurance, so you don't pay for the Windows license in Azure.",
+    "breakdown": {
+      "0": "Correct. A predictable 3-year, 24/7 workload is the classic Reservation case.",
+      "1": "Correct. Existing Windows Server licenses with Software Assurance qualify for Azure Hybrid Benefit.",
+      "2": "Spot VMs can be evicted at any time, which breaks the \"must not be interrupted\" requirement.",
+      "3": "Tags help report costs but don't lower them.",
+      "4": "Locks protect against deletion and have no effect on price."
+    },
+    "trap": "Spot is cheapest but evictable. Never pick it for workloads that must not be interrupted.",
+    "noteLink": "/notes/3-management-governance/cost-management#cost-optimization-options",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-tags-020",
+    "domain": "management-governance",
+    "topic": "tags",
+    "type": "multi",
+    "stem": "To which **two** of the following can you apply Azure tags? Select two.",
+    "options": [
+      "Management groups",
+      "Subscriptions",
+      "Resource groups",
+      "Microsoft Entra ID security groups"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Azure tags can be applied to resources, resource groups and subscriptions, but not to management groups. Microsoft Entra ID groups are identity objects, not Azure Resource Manager resources, so they can't carry Azure resource tags.",
+    "breakdown": {
+      "0": "Tags can't be applied to management groups.",
+      "1": "Correct. Subscriptions support up to 50 tags.",
+      "2": "Correct. Resource groups support up to 50 tags (and the tags aren't inherited by the resources).",
+      "3": "Entra ID groups aren't ARM resources, so Azure resource tags don't apply."
+    },
+    "trap": "Tags: resources, resource groups, subscriptions. NOT management groups. (Locks also can't be applied to management groups.)",
+    "noteLink": "/notes/3-management-governance/cost-management#tags",
+    "difficulty": 3,
+    "source": "seed"
+  },
+  {
+    "id": "mg-pol-021",
+    "domain": "management-governance",
+    "topic": "policy",
+    "type": "multi",
+    "stem": "You assign an Azure Policy to a subscription that already contains many non-compliant resources. You want to use a **remediation task** to automatically bring those **existing** resources into compliance. Which **two** policy effects support remediation tasks? Select two.",
+    "options": [
+      "deny",
+      "audit",
+      "modify",
+      "deployIfNotExists",
+      "disabled"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Remediation tasks work with policies that use the modify effect (to add, update or remove properties and tags) or the deployIfNotExists effect (to deploy a missing related resource). Deny and audit only block or report.",
+    "breakdown": {
+      "0": "deny blocks new non-compliant requests but doesn't fix or remove existing resources. They're just reported as non-compliant.",
+      "1": "audit only logs non-compliance.",
+      "2": "Correct. modify can be remediated, e.g. adding a missing tag to existing resources.",
+      "3": "Correct. deployIfNotExists can be remediated, e.g. deploying a missing diagnostic setting.",
+      "4": "disabled turns off evaluation."
+    },
+    "trap": "deny never deletes existing resources. It only stops new or updated ones.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#existing-resources-and-remediation",
+    "difficulty": 3,
+    "source": "seed",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-lock-022",
+    "domain": "management-governance",
+    "topic": "locks",
+    "type": "multi",
+    "stem": "A **ReadOnly** lock is applied to resource group RG1. RG1 contains a stopped virtual machine named VM1 and a storage account named store1. Which **two** of the following operations will be **blocked**? Select two.",
+    "options": [
+      "Starting VM1",
+      "Viewing VM1's properties in the Azure portal",
+      "Listing the access keys of store1",
+      "Reading blobs in store1 using Microsoft Entra credentials",
+      "Viewing the lock's details in the portal"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "A ReadOnly lock blocks control-plane write, delete and POST operations. Starting a VM and listing storage account keys are both POST requests, so they're blocked. Reading properties is allowed, and data-plane access to blobs isn't affected by locks.",
+    "breakdown": {
+      "0": "Correct. Start and restart are POST operations, which a ReadOnly lock blocks.",
+      "1": "Reads (GET) are allowed under a ReadOnly lock.",
+      "2": "Correct. List Keys is a POST operation, so it's blocked.",
+      "3": "Locks apply only to the control plane. Data-plane access with Entra credentials still works.",
+      "4": "Viewing is a read operation, which is allowed."
+    },
+    "trap": "ReadOnly blocks more than edits: VM start/restart, listing storage keys and App Service plan scaling are blocked too.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#readonly-lock-side-effects",
+    "difficulty": 3,
+    "source": "seed",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-tools-023",
+    "domain": "management-governance",
+    "topic": "management-tools",
+    "type": "multi",
+    "stem": "A developer wants to manage Azure resources with **scripts that run locally on a macOS laptop**. Which **two** tools can be **installed** on macOS for this purpose? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Azure CLI",
+      "Azure PowerShell",
+      "Azure Cloud Shell",
+      "Azure portal"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Both the Azure CLI and Azure PowerShell can be installed on Windows, macOS and Linux. Cloud Shell and the portal run in a browser and aren't installed locally.",
+    "breakdown": {
+      "0": "Correct. The Azure CLI is cross-platform.",
+      "1": "Correct. Azure PowerShell (the Az module on PowerShell 7) runs on Windows, macOS and Linux.",
+      "2": "Cloud Shell is browser-based and hosted by Microsoft. There's nothing to install.",
+      "3": "The portal is a web GUI, not a locally installed scripting tool."
+    },
+    "trap": "Azure PowerShell is NOT Windows-only.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#azure-cli-vs-azure-powershell",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-mon-024",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "multi",
+    "stem": "Which **three** types of information can Application Insights collect for a web application? Select three.",
+    "options": [
+      "Request rates, response times and failure rates",
+      "Dependency calls to databases and external services",
+      "Page views and user sessions",
+      "Planned maintenance notifications for Azure regions",
+      "Recommendations to purchase reserved instances"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Application Insights is APM for web apps. It tracks requests (rate, response time, failures), dependency calls, page views, load times, users and sessions, and server performance counters.",
+    "breakdown": {
+      "0": "Correct. These are core APM metrics.",
+      "1": "Correct. Dependency tracking shows calls to SQL, HTTP APIs and so on.",
+      "2": "Correct. Browser telemetry includes page views and sessions.",
+      "3": "That's Service Health.",
+      "4": "That's Azure Advisor (Cost)."
+    },
+    "noteLink": "/notes/3-management-governance/monitoring#application-insights",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "mg-sh-025",
+    "domain": "management-governance",
+    "topic": "service-health",
+    "type": "multi",
+    "stem": "Which **two** types of events are shown in **Service Health** in the Azure portal? Select two.",
+    "options": [
+      "Planned maintenance",
+      "Health advisories",
+      "Underutilized virtual machine recommendations",
+      "CPU utilization of your virtual machines",
+      "Sensitive data classification results"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Service Health gives a personalized view of service issues (outages), planned maintenance, health advisories and security advisories for the Azure services and regions you use.",
+    "breakdown": {
+      "0": "Correct. Planned maintenance is a Service Health event type.",
+      "1": "Correct. Health advisories (e.g. retirements, required actions) are a Service Health event type.",
+      "2": "That's Azure Advisor.",
+      "3": "That's Azure Monitor metrics.",
+      "4": "That's Microsoft Purview."
+    },
+    "noteLink": "/notes/3-management-governance/monitoring#service-health",
+    "difficulty": 1,
+    "source": "seed",
+    "trap": "Service Health = service issues, planned maintenance, health advisories, security advisories. One specific VM = Resource Health."
+  },
+  {
+    "id": "mg-costf-026",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Data transferred into Azure datacenters from the internet is generally free of bandwidth charges.",
+      "Outbound data transfer pricing is based on billing zones.",
+      "A billing zone is the same thing as an availability zone."
+    ],
+    "answer": [
+      true,
+      true,
+      false
+    ],
+    "explanation": "Inbound data transfer is generally free. Outbound data transfer is charged and priced by billing zone. A billing zone is a geographic grouping of regions used for data-transfer pricing, which is unrelated to availability zones (physically separate datacenters within a region).",
+    "breakdown": {
+      "0": "Yes. Inbound (ingress) data is generally free (Microsoft says \"some inbound data transfers are free\").",
+      "1": "Yes. Outbound (egress) pricing depends on the billing zone.",
+      "2": "No. A billing zone is for pricing. An availability zone is for resiliency."
+    },
+    "trap": "\"Zone\" means two different things: billing zone (price) vs availability zone (resiliency).",
+    "noteLink": "/notes/3-management-governance/cost-management#network-traffic-and-billing-zones",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-cost-027",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Adding a virtual machine to an estimate in the Azure pricing calculator provisions the VM in a free sandbox subscription.",
+      "Microsoft Cost Management can display costs grouped by tag.",
+      "When spending exceeds a budget in Microsoft Cost Management, Azure automatically stops all resources in the budget's scope."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "The pricing calculator is for information only. Nothing is provisioned and nothing is charged. Cost analysis can group and filter costs by tags. Budgets raise alerts. They only stop or change resources if you connect them to automation.",
+    "breakdown": {
+      "0": "No. Nothing is provisioned. The calculator only produces an estimate.",
+      "1": "Yes. Grouping by tag is a common way to report costs by cost center or project.",
+      "2": "No. A budget triggers alerts, and stopping resources requires automation that you configure (for example, an action group)."
+    },
+    "trap": "A budget is not a hard spending cap.",
+    "noteLink": "/notes/3-management-governance/cost-management#microsoft-cost-management",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-cost-028",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "yesno",
+    "stem": "For each of the following statements about **cost alerts** in Microsoft Cost Management, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Credit alerts notify Enterprise Agreement customers when their Azure Prepayment is being consumed.",
+      "Credit alerts are generated automatically at 90% and at 100% of the Azure credit balance.",
+      "Department spending quota alerts are available to every pay-as-you-go subscription."
+    ],
+    "answer": [
+      true,
+      true,
+      false
+    ],
+    "explanation": "The three cost alert types are budget alerts, credit alerts and department spending quota alerts. Credit alerts are for EA Azure Prepayment and fire automatically at 90% and 100%. Department spending quota alerts are also specific to Enterprise Agreement customers.",
+    "breakdown": {
+      "0": "Yes. Azure Prepayment (formerly monetary commitment) is an EA concept.",
+      "1": "Yes. They're generated automatically at 90% and 100%.",
+      "2": "No. Department spending quota alerts are for Enterprise Agreement customers."
+    },
+    "trap": "Credit and department quota alerts = EA. Budget alerts = anyone who sets a budget.",
+    "noteLink": "/notes/3-management-governance/cost-management#cost-alerts",
+    "difficulty": 3,
+    "source": "seed",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-tags-029",
+    "domain": "management-governance",
+    "topic": "tags",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "By default, resources inherit the tags applied to their resource group.",
+      "A single resource can have up to 50 tag name/value pairs.",
+      "Applying the tag `Confidentiality = High` to a storage account prevents users with the Reader role from viewing it."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "Tags aren't inherited from resource groups or subscriptions unless you use Azure Policy to add or inherit them. Each resource, resource group and subscription can have up to 50 tag name/value pairs. Tags are metadata only and don't affect access.",
+    "breakdown": {
+      "0": "No. Tags are not inherited by default.",
+      "1": "Yes. The limit is 50 name/value pairs (a few resource types allow only 15).",
+      "2": "No. Tags don't control access. That's RBAC. A tag can classify security level but doesn't enforce anything."
+    },
+    "trap": "Tags are labels, not controls, and they don't flow down.",
+    "noteLink": "/notes/3-management-governance/cost-management#tag-rules-and-limits",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-pur-030",
+    "domain": "management-governance",
+    "topic": "purview",
+    "type": "yesno",
+    "stem": "For each of the following statements about Microsoft Purview, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Microsoft Purview can govern data stored outside Azure, including on-premises databases and Amazon S3.",
+      "Microsoft Purview is used to restrict which virtual machine sizes can be deployed in a subscription.",
+      "Microsoft Purview risk and compliance solutions use Microsoft 365 services such as Teams, OneDrive and Exchange to manage and monitor data."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Purview brings together insights about on-premises, multicloud and SaaS data. Its two main solution areas are risk and compliance (built heavily on Microsoft 365) and unified data governance. Restricting VM sizes is an Azure Policy job.",
+    "breakdown": {
+      "0": "Yes. Unified data governance covers on-prem, multicloud (e.g. Amazon S3) and SaaS data.",
+      "1": "No. That's Azure Policy (Allowed virtual machine size SKUs).",
+      "2": "Yes. Microsoft 365 is a core component of Purview risk and compliance."
+    },
+    "trap": "Purview = data. Policy = resource configuration.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#microsoft-purview",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-pol-031",
+    "domain": "management-governance",
+    "topic": "policy",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Policy, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Policy evaluates resources that existed before the policy was assigned.",
+      "Assigning a policy with the deny effect automatically deletes existing non-compliant resources.",
+      "A policy assigned to a subscription applies to the resources in every resource group of that subscription."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Azure Policy evaluates both new and existing resources and reports existing ones as non-compliant. A deny policy blocks new non-compliant creates and updates but never deletes anything. Policy assignments are inherited by all child scopes.",
+    "breakdown": {
+      "0": "Yes. Existing resources are evaluated and shown in the compliance view.",
+      "1": "No. Existing resources are flagged as non-compliant, not deleted.",
+      "2": "Yes. Policies are inherited downward (management group → subscription → resource group → resource)."
+    },
+    "trap": "Policy flags existing resources. It doesn't delete them.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#existing-resources-and-remediation",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-lock-032",
+    "domain": "management-governance",
+    "topic": "locks",
+    "type": "yesno",
+    "stem": "For each of the following statements about resource locks, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "A user with the Owner role can delete a resource that has a CanNotDelete lock without first removing the lock.",
+      "A lock applied to a resource group also applies to resources that are added to the group after the lock was created.",
+      "With a CanNotDelete lock in place, authorized users can still modify the resource."
+    ],
+    "answer": [
+      false,
+      true,
+      true
+    ],
+    "explanation": "Locks apply to all users regardless of RBAC role, so even an Owner must remove the lock first. Locks are inherited by everything in the scope, including resources added later. CanNotDelete (Delete in the portal) still allows reads and modifications.",
+    "breakdown": {
+      "0": "No. Locks override RBAC permissions, so the Owner must remove the lock first.",
+      "1": "Yes. Child resources inherit the parent's lock, even ones created later.",
+      "2": "Yes. Only deletion is blocked. ReadOnly is the lock that blocks modification."
+    },
+    "trap": "Owner ≠ lock bypass.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#locks-apply-to-everyone",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-cmp-033",
+    "domain": "management-governance",
+    "topic": "governance-compare",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure RBAC can be used to allow only virtual machines of a specific size to be created.",
+      "Azure Policy can prevent resources from being created in regions that your company hasn't approved.",
+      "RBAC role assignments, Azure Policy assignments, resource locks and tags are all inherited by child resources by default."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "RBAC controls who can perform actions, not which property values are allowed. Restricting VM sizes or regions is Azure Policy. RBAC, Policy and locks are inherited, but tags aren't.",
+    "breakdown": {
+      "0": "No. RBAC can allow or deny creating VMs at all, but not restrict the size. Use the Allowed virtual machine size SKUs policy.",
+      "1": "Yes. The Allowed locations policy with the deny effect does exactly this.",
+      "2": "No. Tags are the exception: they aren't inherited by default."
+    },
+    "trap": "RBAC = WHO. Policy = WHAT. Locks = OOPS. Tags = LABEL (and not inherited).",
+    "noteLink": "/notes/3-management-governance/governance-compliance#rbac-vs-azure-policy-vs-resource-locks-vs-tags",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-tools-034",
+    "domain": "management-governance",
+    "topic": "management-tools",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Cloud Shell, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Cloud Shell lets you choose between a Bash experience and a PowerShell experience.",
+      "You must install the Azure CLI on your local computer before you can use it in Cloud Shell.",
+      "Cloud Shell requires an Azure storage account before you can start a session."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "Cloud Shell is a browser-based, pre-authenticated terminal with Bash and PowerShell experiences, with the Azure CLI and Azure PowerShell preinstalled. Storage is optional: without it you get an ephemeral session whose files are deleted when it ends, and with it Cloud Shell persists $HOME in an Azure Files share.",
+    "breakdown": {
+      "0": "Yes. You can choose Bash or PowerShell.",
+      "1": "No. Nothing is installed locally. The tools are preinstalled in Cloud Shell.",
+      "2": "No. You can continue without storage (an ephemeral session). Mounting a storage account is only needed to persist files."
+    },
+    "trap": "Cloud Shell = Bash AND PowerShell, no install, storage optional.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#azure-cloud-shell",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-arc-035",
+    "domain": "management-governance",
+    "topic": "arc",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Arc, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Arc can manage Kubernetes clusters that run in another public cloud.",
+      "Azure Arc migrates on-premises servers into Azure virtual machines.",
+      "Servers that are Arc-enabled can be governed by using Azure Policy."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Azure Arc projects non-Azure servers, Kubernetes clusters, SQL Server instances and data services into Azure Resource Manager so you can manage them with Azure tools (Policy, RBAC, tags, Monitor, Defender) where they already run. It doesn't move them.",
+    "breakdown": {
+      "0": "Yes. Arc-enabled Kubernetes supports clusters running anywhere.",
+      "1": "No. Arc manages resources in place. Moving them is Azure Migrate.",
+      "2": "Yes. Applying Azure Policy to non-Azure machines is a key Arc scenario."
+    },
+    "trap": "Arc manages, it doesn't migrate.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#what-arc-can-manage",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-iac-036",
+    "domain": "management-governance",
+    "topic": "iac-arm",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Resource Manager templates are written in YAML.",
+      "Bicep files are converted into ARM templates before Azure Resource Manager deploys them.",
+      "Deploying the same ARM template twice to the same resource group creates a duplicate copy of every resource."
+    ],
+    "answer": [
+      false,
+      true,
+      false
+    ],
+    "explanation": "ARM templates are declarative JSON files. Bicep is a simpler declarative language that compiles to ARM JSON. Template deployments are idempotent: redeploying the same template results in the same state, not duplicates.",
+    "breakdown": {
+      "0": "No. ARM templates are JSON.",
+      "1": "Yes. Bicep is transpiled into an ARM template, and ARM then performs the deployment.",
+      "2": "No. Declarative templates are idempotent, so the result matches the template without duplicates."
+    },
+    "trap": "ARM template = JSON. Bicep → compiles to ARM JSON.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#arm-templates",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-adv-037",
+    "domain": "management-governance",
+    "topic": "advisor",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Advisor, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Operational excellence is one of the Azure Advisor recommendation categories.",
+      "Azure Advisor can prevent users from deploying resources that don't follow its recommendations.",
+      "Advisor score is expressed as a percentage, with a score for each recommendation category."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Advisor gives personalized recommendations in five categories: Reliability, Security, Performance, Cost and Operational excellence. It only recommends and never enforces. That's Azure Policy's job. Advisor score shows an overall percentage plus a percentage per category.",
+    "breakdown": {
+      "0": "Yes. The five categories are Reliability, Security, Performance, Cost and Operational excellence.",
+      "1": "No. Advisor recommends. To enforce, use Azure Policy.",
+      "2": "Yes. There's an overall percentage and a score for each of the five categories."
+    },
+    "trap": "Advisor advises. Policy enforces.",
+    "noteLink": "/notes/3-management-governance/monitoring#advisor-categories",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-mon-038",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Monitor can collect monitoring data from on-premises servers.",
+      "Application Insights can monitor only web applications that are hosted in Azure.",
+      "A single action group can be reused by multiple alert rules."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Azure Monitor works with Azure, on-premises and multicloud environments. Application Insights monitors web apps wherever they run, as long as they send telemetry through the SDK or agent. Action groups are reusable across Azure Monitor alerts, Service Health and Advisor.",
+    "breakdown": {
+      "0": "Yes. Agents (and Azure Arc) let Azure Monitor collect data from on-prem machines.",
+      "1": "No. Apps in Azure, on-premises or other clouds can be monitored.",
+      "2": "Yes. Action groups are reusable notification and automation definitions."
+    },
+    "trap": "Monitor and Application Insights are not Azure-only.",
+    "noteLink": "/notes/3-management-governance/monitoring#azure-monitor",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-sh-039",
+    "domain": "management-governance",
+    "topic": "service-health",
+    "type": "yesno",
+    "stem": "For each of the following statements, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "The Azure status page shows information that is personalized to the services and regions your subscription uses.",
+      "Service Health can send you alerts about planned maintenance that affects your resources.",
+      "Resource Health shows the health of individual resources, such as a specific virtual machine."
+    ],
+    "answer": [
+      false,
+      true,
+      true
+    ],
+    "explanation": "Azure status is a public, global view of all services in all regions, not personalized. Service Health is personalized to your services and regions and supports alerts. Resource Health shows the health of individual resources.",
+    "breakdown": {
+      "0": "No. Azure status is global and public. The personalized view is Service Health.",
+      "1": "Yes. Service Health alerts cover service issues, planned maintenance and health advisories.",
+      "2": "Yes. That's exactly Resource Health's scope."
+    },
+    "trap": "Azure status = everyone. Service Health = you. Resource Health = one resource.",
+    "noteLink": "/notes/3-management-governance/monitoring#azure-status-vs-service-health-vs-resource-health",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-cost-040",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "match",
+    "stem": "Match each requirement to the tool you should use. Each tool may be used once, more than once, or not at all.",
+    "items": [
+      "Estimate the monthly cost of a new solution before deploying it",
+      "Show last month's actual spending broken down by resource group",
+      "Get a recommendation to resize an underutilized virtual machine",
+      "Receive an email when spending reaches 80% of a monthly limit",
+      "Require that every new resource is created with a `CostCenter` tag"
+    ],
+    "options": [
+      "Azure pricing calculator",
+      "Microsoft Cost Management",
+      "Azure Advisor",
+      "Azure Policy",
+      "Resource locks"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      1,
+      3
+    ],
+    "explanation": "The pricing calculator estimates future cost. Cost Management analyzes actual cost and runs budgets and budget alerts. Advisor recommends optimizations. Azure Policy enforces tagging rules.",
+    "breakdown": {
+      "0": "Pricing calculator: estimates before deployment.",
+      "1": "Cost Management (cost analysis): actual spend grouped by resource group.",
+      "2": "Azure Advisor: the Cost category flags underutilized VMs.",
+      "3": "Cost Management: a budget with a budget alert at 80%.",
+      "4": "Azure Policy: the \"Require a tag on resources\" policy with the deny effect. Locks aren't used anywhere."
+    },
+    "trap": "Cost Management handles both cost analysis and budgets. Enforcing tags is Policy, not Cost Management.",
+    "noteLink": "/notes/3-management-governance/cost-management#which-cost-tool",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-cmp-041",
+    "domain": "management-governance",
+    "topic": "governance-compare",
+    "type": "match",
+    "stem": "Match each requirement to the Azure feature that meets it. Each feature may be used once, more than once, or not at all.",
+    "items": [
+      "Resources may be deployed only to EU regions",
+      "Help desk staff may restart VMs in one resource group but not delete them",
+      "No one, including Owners, may accidentally delete the production database",
+      "Identify which cost center each resource belongs to in billing reports",
+      "Discover and classify sensitive data across on-premises and SaaS sources"
+    ],
+    "options": [
+      "Azure RBAC",
+      "Azure Policy",
+      "Resource lock",
+      "Tags",
+      "Microsoft Purview",
+      "Azure Advisor"
+    ],
+    "answer": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Policy restricts what can be deployed (regions). RBAC grants who can do what (restart but not delete). Locks protect against accidental deletion by anyone. Tags label resources for cost reporting. Purview governs data across environments.",
+    "breakdown": {
+      "0": "Azure Policy: Allowed locations.",
+      "1": "Azure RBAC: a role with restart permission (e.g. a custom role) scoped to the resource group.",
+      "2": "Resource lock: CanNotDelete applies to everyone, including Owners.",
+      "3": "Tags: e.g. `CostCenter = 1234`, used in cost analysis.",
+      "4": "Microsoft Purview: data discovery and classification across on-prem, multicloud and SaaS."
+    },
+    "trap": "Advisor is the unused distractor. It only recommends.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#rbac-vs-azure-policy-vs-resource-locks-vs-tags",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-tools-042",
+    "domain": "management-governance",
+    "topic": "management-tools",
+    "type": "match",
+    "stem": "Match each description to the correct Azure tool. Each tool may be used once, more than once, or not at all.",
+    "items": [
+      "Uses cmdlets such as `New-AzVM` and `Get-AzResourceGroup`",
+      "Uses commands such as `az vm create`",
+      "Web-based graphical interface with customizable dashboards",
+      "Browser-based shell, already authenticated, with nothing to install",
+      "Declarative JSON file that defines the resources to deploy"
+    ],
+    "options": [
+      "Azure PowerShell",
+      "Azure CLI",
+      "Azure portal",
+      "Azure Cloud Shell",
+      "ARM template",
+      "Azure Arc"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Azure PowerShell uses Verb-Noun cmdlets from the Az module. The Azure CLI uses `az` commands. The portal is the GUI. Cloud Shell is the browser-hosted shell. An ARM template is declarative JSON.",
+    "breakdown": {
+      "0": "Azure PowerShell: Az module cmdlets in Verb-Az-Noun form.",
+      "1": "Azure CLI: the `az` command group syntax.",
+      "2": "Azure portal: GUI and dashboards.",
+      "3": "Azure Cloud Shell: browser, pre-authenticated, Bash or PowerShell.",
+      "4": "ARM template: declarative JSON infrastructure as code. Azure Arc isn't used."
+    },
+    "noteLink": "/notes/3-management-governance/tools-deployment#which-management-tool",
+    "difficulty": 1,
+    "source": "seed"
+  },
+  {
+    "id": "mg-mon-043",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "match",
+    "stem": "Match each question to the tool that answers it. Each tool may be used once, more than once, or not at all.",
+    "items": [
+      "Is an Azure incident or planned maintenance affecting the regions and services I use?",
+      "Is there a widespread outage of Azure services across all regions?",
+      "Was my VM's downtime last night caused by the Azure platform?",
+      "How can I improve the reliability and security of my deployment?",
+      "Which VMs logged error 1001 in the last hour? (KQL query)",
+      "Which dependency call is making my web app slow?"
+    ],
+    "options": [
+      "Azure status",
+      "Service Health",
+      "Resource Health",
+      "Azure Advisor",
+      "Log Analytics",
+      "Application Insights",
+      "Microsoft Purview"
+    ],
+    "answer": [
+      1,
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Service Health is personalized. Azure status is global. Resource Health covers a single resource. Advisor gives recommendations. Log Analytics runs KQL queries. Application Insights handles app performance and dependencies.",
+    "breakdown": {
+      "0": "Service Health: personalized to your services and regions.",
+      "1": "Azure status: the public global view.",
+      "2": "Resource Health: per-resource health and the cause.",
+      "3": "Azure Advisor: Reliability and Security recommendations.",
+      "4": "Log Analytics: KQL queries over Azure Monitor Logs.",
+      "5": "Application Insights: dependency tracking. Purview isn't used."
+    },
+    "trap": "Three similar health tools: everyone (status) → you (Service Health) → one resource (Resource Health).",
+    "noteLink": "/notes/3-management-governance/monitoring#which-monitoring-tool",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-iac-044",
+    "domain": "management-governance",
+    "topic": "iac-arm",
+    "type": "match",
+    "stem": "Classify each approach as **declarative** or **imperative**. Each option may be used once, more than once, or not at all.",
+    "items": [
+      "An ARM template",
+      "A Bicep file",
+      "A Bash script that runs a sequence of `az` commands",
+      "A PowerShell script that runs `New-AzResourceGroup` followed by `New-AzVM`",
+      "A Terraform configuration"
+    ],
+    "options": [
+      "Declarative",
+      "Imperative"
+    ],
+    "answer": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "explanation": "Declarative IaC describes the desired end state, and the engine works out how to get there (ARM templates, Bicep, Terraform). Imperative scripts list the steps to perform in order (Azure CLI and Azure PowerShell scripts).",
+    "breakdown": {
+      "0": "Declarative: JSON describing the desired resources.",
+      "1": "Declarative: compiles to an ARM template.",
+      "2": "Imperative: step-by-step commands.",
+      "3": "Imperative: commands run in sequence.",
+      "4": "Declarative: HCL describing the desired state."
+    },
+    "trap": "Declarative = ARM templates, Bicep, Terraform. Imperative = Azure CLI and PowerShell scripts.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#declarative-vs-imperative",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-mon-045",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "match",
+    "stem": "Match each notification requirement to the type of alert you should create. Each alert type may be used once, more than once, or not at all.",
+    "items": [
+      "Email the team when a VM's CPU stays above 85% for 10 minutes",
+      "Notify the security team whenever someone deletes a virtual machine",
+      "Notify on-call staff when a KQL query finds more than 10 failed sign-ins in 15 minutes",
+      "Notify you when Azure posts a service issue for a region you use",
+      "Email finance when spending reaches 90% of the monthly budget"
+    ],
+    "options": [
+      "Metric alert",
+      "Log search alert",
+      "Activity log alert",
+      "Budget alert"
+    ],
+    "answer": [
+      0,
+      2,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Metric alerts watch numeric metrics against thresholds. Log search alerts run KQL queries on a schedule. Activity log alerts fire on new activity log events, which include delete operations and also Service Health and Resource Health events. Budget alerts belong to Cost Management.",
+    "breakdown": {
+      "0": "Metric alert: CPU percentage is a platform metric.",
+      "1": "Activity log alert: resource deletion is a control-plane event in the activity log.",
+      "2": "Log search alert: a scheduled Log Analytics (KQL) query.",
+      "3": "Activity log alert: Service Health alerts are a type of activity log alert.",
+      "4": "Budget alert: a Cost Management alert on budget thresholds."
+    },
+    "trap": "Service Health alerts are technically activity log alerts.",
+    "noteLink": "/notes/3-management-governance/monitoring#alerts-and-action-groups",
+    "difficulty": 3,
+    "source": "seed",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-costf-046",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "hotspot",
+    "stem": "Inbound data transfer (data going ___ Azure datacenters) is generally ___. Outbound data transfer pricing is based on ___.",
+    "blanks": [
+      [
+        "out of",
+        "into"
+      ],
+      [
+        "free",
+        "charged at the same rate in every region"
+      ],
+      [
+        "availability zones",
+        "region pairs",
+        "resource groups",
+        "billing zones"
+      ]
+    ],
+    "answer": [
+      1,
+      0,
+      3
+    ],
+    "explanation": "Inbound means into Azure datacenters, and it's generally free. Outbound (egress) data is charged, and the price depends on the billing zone, a geographic grouping of regions used for data-transfer pricing.",
+    "breakdown": {
+      "0": "\"Into\": inbound is ingress, data entering Azure.",
+      "1": "\"Free\": inbound transfers are generally free. Charges apply to outbound.",
+      "2": "\"Billing zones\": not availability zones (resiliency), region pairs (disaster recovery) or resource groups (organization)."
+    },
+    "trap": "Billing zone ≠ availability zone.",
+    "noteLink": "/notes/3-management-governance/cost-management#network-traffic-and-billing-zones",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-lock-047",
+    "domain": "management-governance",
+    "topic": "locks",
+    "type": "hotspot",
+    "stem": "A ___ lock lets authorized users read and modify a resource but not delete it. To delete the locked resource, a user who has the Owner role must ___.",
+    "blanks": [
+      [
+        "CanNotDelete",
+        "ReadOnly"
+      ],
+      [
+        "delete it directly, because Owners bypass locks",
+        "first remove the lock, then delete the resource",
+        "open a support request so Microsoft removes the lock",
+        "wait for the lock to expire after 24 hours"
+      ]
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "CanNotDelete (called Delete in the portal) allows read and modify but blocks delete. Locks apply to everyone, Owners included, so the Owner must remove the lock (Owners have `Microsoft.Authorization/locks/*`) and then delete the resource.",
+    "breakdown": {
+      "0": "CanNotDelete: ReadOnly would also block modifications.",
+      "1": "Remove the lock first: locks never expire and don't depend on RBAC role, and you manage them yourself without Microsoft support."
+    },
+    "trap": "Two-step process: remove the lock, then perform the action.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#lock-types",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-pol-048",
+    "domain": "management-governance",
+    "topic": "policy",
+    "type": "hotspot",
+    "stem": "To group several related policy definitions so they can be assigned and tracked as a single unit, you create ___. If you assign it to a management group, it applies to ___.",
+    "blanks": [
+      [
+        "an initiative",
+        "a resource lock",
+        "a management group",
+        "a resource group"
+      ],
+      [
+        "only resources created after the assignment",
+        "all subscriptions, resource groups and resources under that management group",
+        "only the management group object itself"
+      ]
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "An initiative (initiative definition) groups related policy definitions toward a larger goal. Policy assignments are inherited by all child scopes, and policies evaluate existing as well as new resources.",
+    "breakdown": {
+      "0": "An initiative: a management group groups subscriptions, not policies, and a lock isn't a policy construct.",
+      "1": "All child scopes: assignments are inherited, and existing resources are evaluated too, not only new ones."
+    },
+    "noteLink": "/notes/3-management-governance/governance-compliance#policy-definitions-and-initiatives",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-arc-049",
+    "domain": "management-governance",
+    "topic": "arc",
+    "type": "hotspot",
+    "stem": "Azure Arc projects servers and Kubernetes clusters that run outside Azure into ___, so that you can manage them with tools such as ___.",
+    "blanks": [
+      [
+        "the Microsoft Purview Data Map",
+        "Azure Cloud Shell",
+        "Azure Resource Manager",
+        "the Azure status page"
+      ],
+      [
+        "Azure Migrate only",
+        "Azure Policy and Azure RBAC",
+        "the pricing calculator",
+        "Azure Blueprints only"
+      ]
+    ],
+    "answer": [
+      2,
+      1
+    ],
+    "explanation": "Azure Arc works with Azure Resource Manager. Non-Azure resources are represented as ARM resources, so you can use Azure Policy, RBAC, tags, Azure Monitor and Defender for Cloud on them.",
+    "breakdown": {
+      "0": "Azure Resource Manager: Arc projects resources into ARM, not into Purview, Cloud Shell or Azure status.",
+      "1": "Azure Policy and Azure RBAC: these are the standard Azure governance tools Arc extends. Azure Migrate moves workloads instead, and Blueprints is being retired."
+    },
+    "noteLink": "/notes/3-management-governance/tools-deployment#arc-vs-arm",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-iac-050",
+    "domain": "management-governance",
+    "topic": "iac-arm",
+    "type": "hotspot",
+    "stem": "Bicep is a ___ language for deploying Azure resources. Before deployment, a Bicep file is ___.",
+    "blanks": [
+      [
+        "declarative",
+        "imperative"
+      ],
+      [
+        "converted into an Azure CLI script",
+        "converted into an Azure PowerShell script",
+        "uploaded to Azure Arc",
+        "converted into an ARM template (JSON)"
+      ]
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Bicep is a declarative domain-specific language that is simpler than JSON. It compiles (transpiles) to an ARM template, and Azure Resource Manager then deploys it.",
+    "breakdown": {
+      "0": "Declarative: you describe the desired end state, not the steps.",
+      "1": "Converted into an ARM template: Bicep isn't turned into imperative scripts, and Arc isn't involved."
+    },
+    "noteLink": "/notes/3-management-governance/tools-deployment#bicep",
+    "difficulty": 2,
+    "source": "seed",
+    "pool": "exam"
+  },
+  {
+    "id": "mg-sh-051",
+    "domain": "management-governance",
+    "topic": "service-health",
+    "type": "hotspot",
+    "stem": "To view the health of **all** Azure services in **all** regions, use ___. To receive alerts about planned maintenance for **the services and regions you use**, use ___.",
+    "blanks": [
+      [
+        "Azure status",
+        "Service Health",
+        "Resource Health",
+        "Azure Advisor"
+      ],
+      [
+        "Azure status",
+        "Service Health",
+        "Resource Health",
+        "Azure Advisor"
+      ]
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Azure status is the public, global view of all services and regions. Service Health is the personalized view of your services and regions, with planned maintenance, service issues, health advisories and alerts.",
+    "breakdown": {
+      "0": "Azure status: global and public. Service Health is personalized, Resource Health is per resource, and Advisor gives recommendations.",
+      "1": "Service Health: personalized, with alerts. Azure status isn't personalized and doesn't send alerts."
+    },
+    "trap": "Same options, different answers: watch the scope words \"all\" vs \"you use\".",
+    "noteLink": "/notes/3-management-governance/monitoring#azure-status-vs-service-health-vs-resource-health",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-adv-052",
+    "domain": "management-governance",
+    "topic": "advisor",
+    "type": "hotspot",
+    "stem": "In Azure Advisor, a recommendation to purchase reserved instances for consistently running VMs appears in the ___ category. A recommendation to deploy virtual machines across availability zones appears in the ___ category.",
+    "blanks": [
+      [
+        "Performance",
+        "Operational excellence",
+        "Cost",
+        "Security"
+      ],
+      [
+        "Security",
+        "Reliability",
+        "Performance",
+        "Operational excellence"
+      ]
+    ],
+    "answer": [
+      2,
+      1
+    ],
+    "explanation": "Advisor's five categories are Reliability, Security, Performance, Cost and Operational excellence. Buying reservations reduces spending (Cost). Availability zones protect business continuity (Reliability, formerly called High Availability).",
+    "breakdown": {
+      "0": "Cost: reservations reduce overall Azure spending.",
+      "1": "Reliability: zone resiliency is a Reliability subcategory."
+    },
+    "trap": "Azure Advisor: advice to buy reservations = Cost. Advice to use availability zones = Reliability (formerly High Availability).",
+    "noteLink": "/notes/3-management-governance/monitoring#advisor-categories",
+    "difficulty": 2,
+    "source": "seed"
+  },
+  {
+    "id": "mg-costf-053",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "multi",
+    "stem": "Your company wants to lower costs by committing to a **one-year or three-year Azure reservation**. For which **two** of the following can it purchase an Azure reservation? Each correct answer presents a complete solution. Select two.",
+    "options": [
+      "Azure Cosmos DB",
+      "Azure SQL Database",
+      "Azure Policy",
+      "Microsoft Entra ID",
+      "Azure Advisor"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Azure Reservations aren't only for virtual machines. Microsoft lists many reservable services, including Azure SQL Database (compute), Azure Cosmos DB (provisioned throughput), Azure Synapse Analytics, Azure Cache for Redis, and Blob and Files storage capacity. Older material calls these database and storage reservations \"reserved capacity\".",
+    "breakdown": {
+      "0": "Correct. A Cosmos DB reservation covers provisioned throughput (older name: reserved capacity).",
+      "1": "Correct. A SQL Database reservation covers the compute cost.",
+      "2": "Azure Policy is a free governance service. There is nothing to reserve.",
+      "3": "Microsoft Entra ID is licensed per user (Free, P1, P2). It isn't bought through Azure Reservations.",
+      "4": "Azure Advisor is free. It can *recommend* reservations, but you can't reserve Advisor itself."
+    },
+    "trap": "\"Reserved instances\" sounds VM-only, but reservations also cover databases, analytics, caches and storage.",
+    "noteLink": "/notes/3-management-governance/cost-management#reservable-services",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "mg-costf-054",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "yesno",
+    "stem": "For each of the following statements about **Azure Spot pricing**, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Spot pricing is available for Azure Virtual Machine Scale Sets.",
+      "You can deploy an Azure SQL Database at Spot pricing to save up to 90%.",
+      "When Azure evicts a Spot VM, it automatically switches the VM to pay-as-you-go pricing so the workload keeps running."
+    ],
+    "answer": [
+      true,
+      false,
+      false
+    ],
+    "explanation": "Spot pricing gives access to Azure's unused compute capacity at up to 90% off pay-as-you-go. It applies to virtual machines only: single VMs and VM scale sets. When Azure needs the capacity back, it evicts the VM (deallocates or deletes it, depending on the eviction policy you chose). It doesn't keep running at a higher price.",
+    "breakdown": {
+      "0": "Yes. Spot pricing is available for single VMs and for VM scale sets.",
+      "1": "No. Spot pricing applies only to virtual machines. For a steady SQL Database, a reservation is the discount option.",
+      "2": "No. Eviction stops the VM (deallocate or delete). That's why Spot is only for workloads that can be interrupted without harm."
+    },
+    "trap": "Spot = VMs only, and eviction really stops the workload. It never falls back to pay-as-you-go.",
+    "noteLink": "/notes/3-management-governance/cost-management#how-big-are-the-discounts",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-costf-055",
+    "domain": "management-governance",
+    "topic": "cost-factors",
+    "type": "hotspot",
+    "stem": "Azure Hybrid Benefit lets you reuse ___ on Azure. Besides Windows Server and SQL Server, it also covers ___. To also discount the virtual machine's **compute** cost, you can combine it with ___.",
+    "blanks": [
+      [
+        "on-premises licenses with active Software Assurance or qualifying subscriptions",
+        "Microsoft 365 user licenses",
+        "licenses purchased through Azure Marketplace"
+      ],
+      [
+        "macOS licenses",
+        "Red Hat Enterprise Linux and SUSE Linux Enterprise Server subscriptions",
+        "Oracle Database licenses"
+      ],
+      [
+        "Azure free account credits",
+        "nothing, because it can't be combined with other discounts",
+        "Azure Reservations"
+      ]
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Azure Hybrid Benefit is a licensing benefit: you bring Windows Server and SQL Server licenses that have active Software Assurance (or qualifying subscription licenses), plus RHEL and SUSE subscriptions, so you don't pay for the license again in Azure. It only removes the license part of the price. A reservation discounts the compute part, so Microsoft promotes combining the two (up to 80% for Windows Server).",
+    "breakdown": {
+      "0": "Correct: on-premises licenses with Software Assurance or qualifying subscriptions. Microsoft 365 user licenses and Marketplace purchases don't qualify.",
+      "1": "Correct: RHEL and SLES. macOS and Oracle Database aren't covered.",
+      "2": "Correct: Azure Reservations. Hybrid Benefit handles the license and the reservation handles compute, and the two stack."
+    },
+    "trap": "A VM reservation doesn't cover the Windows license, and Hybrid Benefit doesn't cover compute. Combine them for the biggest saving.",
+    "noteLink": "/notes/3-management-governance/cost-management#how-big-are-the-discounts",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-cost-056",
+    "domain": "management-governance",
+    "topic": "cost-tools",
+    "type": "single",
+    "stem": "You are designing a new application. **Before deploying**, you need to compare the estimated monthly cost of the same virtual machine configuration in **West Europe** and in **Sweden Central**, with both Standard SSD and Premium SSD disks. What should you use?",
+    "options": [
+      "The Azure pricing calculator",
+      "The Total Cost of Ownership (TCO) calculator",
+      "Microsoft Cost Management cost analysis",
+      "Azure Advisor"
+    ],
+    "answer": 0,
+    "explanation": "The pricing calculator estimates the cost of Azure services before you deploy them. You choose the service, region, tier and options (such as disk type) and compare the monthly estimates. The TCO calculator compared an existing on-premises environment with Azure. It didn't compare Azure regions or SKUs with each other, and it has been retired.",
+    "breakdown": {
+      "0": "Correct. Comparing regions, SKUs and options for a planned deployment is exactly what the pricing calculator is for.",
+      "1": "The TCO calculator compared on-premises costs with Azure for a migration, not one Azure region with another. It has also been retired.",
+      "2": "Cost analysis shows actual spending on resources you have already deployed. Nothing is deployed yet.",
+      "3": "Advisor gives recommendations for resources you already run. It doesn't produce estimates for a planned design."
+    },
+    "trap": "\"Compare costs\" doesn't automatically mean TCO. TCO = on-premises vs Azure, and Azure vs Azure = pricing calculator.",
+    "noteLink": "/notes/3-management-governance/cost-management#pricing-calculator-vs-tco-calculator",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "mg-pol-057",
+    "domain": "management-governance",
+    "topic": "policy",
+    "type": "match",
+    "stem": "Match each description to the correct Azure governance term. Each term may be used once, more than once, or not at all.",
+    "items": [
+      "A package that combines policy assignments, RBAC role assignments, ARM templates and resource groups to set up new, compliant environments",
+      "A single rule with an effect, such as **Allowed locations** with the deny effect",
+      "Applying a rule or group of rules to a management group, subscription or resource group",
+      "A group of related policy definitions tracked together toward one goal, such as a regulatory standard"
+    ],
+    "options": [
+      "Policy definition",
+      "Initiative",
+      "Policy assignment",
+      "Azure Blueprints",
+      "Management group",
+      "Resource lock"
+    ],
+    "answer": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "explanation": "A policy definition is one rule plus its effect. An initiative groups related policy definitions toward one goal. Neither does anything until you assign it to a scope (policy assignment), and the assignment is inherited by everything below that scope. Azure Blueprints (preview, retiring January 31, 2027) went further: it packaged policy assignments together with role assignments, ARM templates and resource groups for repeatable environment setup.",
+    "breakdown": {
+      "0": "Azure Blueprints: the only option that also contains RBAC role assignments, ARM templates and resource groups.",
+      "1": "Policy definition: one condition plus one effect (deny, audit, modify…).",
+      "2": "Policy assignment: attaching a definition or initiative to a scope. It is inherited by child scopes.",
+      "3": "Initiative (also called a policy set): a group of policy definitions. A management group groups subscriptions, not policies."
+    },
+    "trap": "Initiative = policies only. Once role assignments and templates are in the mix, it's a blueprint.",
+    "noteLink": "/notes/3-management-governance/governance-compliance#policy-vs-initiative-vs-blueprint",
+    "difficulty": 2,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-iac-058",
+    "domain": "management-governance",
+    "topic": "iac-arm",
+    "type": "single",
+    "stem": "An engineer deploys the same ARM template to the same resource group three times. Afterwards, the resource group contains exactly the resources defined in the template, with no duplicates. Which property of ARM templates does this describe?",
+    "options": [
+      "Declarative",
+      "Idempotent",
+      "Imperative",
+      "Ephemeral"
+    ],
+    "answer": 1,
+    "explanation": "Idempotent means that running the same operation once or many times produces the same result. ARM compares the desired state in the template with what already exists and only creates or changes the difference, so repeated deployments never create duplicates. Declarative is a related but different property: the template describes what should exist rather than the steps to create it.",
+    "breakdown": {
+      "0": "Declarative describes how the template is written (desired end state, not steps). It's true of ARM templates, but it isn't the property that \"repeat deployments give the same result\" describes.",
+      "1": "Correct. Same template, deployed any number of times → same environment.",
+      "2": "Imperative is the opposite style: step-by-step commands, such as an Azure CLI script. ARM templates are not imperative.",
+      "3": "Ephemeral means temporary, such as a Cloud Shell session without a storage account. It has nothing to do with repeat deployments."
+    },
+    "trap": "Declarative = WHAT (style). Idempotent = SAME RESULT when repeated (behavior). ARM templates are both, so read which one the question describes.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#declarative-and-idempotent-in-plain-words",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "mg-tools-059",
+    "domain": "management-governance",
+    "topic": "management-tools",
+    "type": "hotspot",
+    "stem": "When you start Azure Cloud Shell and select **No storage account required**, the session is ___, and files that you save are ___ when the session ends. To keep files between sessions, Cloud Shell can mount ___.",
+    "blanks": [
+      [
+        "persistent",
+        "ephemeral",
+        "read-only"
+      ],
+      [
+        "kept for 30 days",
+        "moved to your OneDrive",
+        "deleted"
+      ],
+      [
+        "a managed disk attached to your VM",
+        "an Azure Files share in a storage account",
+        "an Azure Blob Storage archive container"
+      ]
+    ],
+    "answer": [
+      1,
+      2,
+      1
+    ],
+    "explanation": "Cloud Shell can start without a storage account. That is an ephemeral session: fast to start, but all files are deleted when the session ends (after you close or restart it, or after 20 minutes without activity). If you choose to mount a storage account, Cloud Shell persists your $HOME directory on an Azure Files share, and normal storage costs apply.",
+    "breakdown": {
+      "0": "Ephemeral: temporary, with nothing persisted beyond the current session.",
+      "1": "Deleted. There is no retention period or automatic copy to OneDrive.",
+      "2": "An Azure Files share. Cloud Shell doesn't use managed disks or Blob containers for $HOME."
+    },
+    "trap": "Storage is optional for Cloud Shell, but without it your files don't survive the session.",
+    "noteLink": "/notes/3-management-governance/tools-deployment#azure-cloud-shell",
+    "difficulty": 2,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-mon-060",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "yesno",
+    "stem": "For each of the following statements about Azure Monitor, select **Yes** if the statement is true. Otherwise, select **No**.",
+    "statements": [
+      "Azure Monitor stores log data in a Log Analytics workspace.",
+      "Platform metrics, such as the CPU percentage of a virtual machine, are stored only in a Log Analytics workspace.",
+      "Service Health alerts and Resource Health alerts are types of activity log alerts."
+    ],
+    "answer": [
+      true,
+      false,
+      true
+    ],
+    "explanation": "Azure Monitor keeps logs (and traces) in a Log Analytics workspace, where you query them with KQL. Metrics are numeric time series kept in a separate metrics store that is optimized for near-real-time analysis in metrics explorer. You can route them to a workspace through diagnostic settings, but that isn't where they live by default. Microsoft documents Service Health alerts and Resource Health alerts as types of activity log alerts.",
+    "breakdown": {
+      "0": "Yes. Logs → Log Analytics workspace → KQL.",
+      "1": "No. Platform metrics live in Azure Monitor's separate time-series metrics store. A Log Analytics workspace is for logs.",
+      "2": "Yes. Both are activity log alerts that fire on health events in the activity log."
+    },
+    "trap": "\"Azure Monitor stores everything in Log Analytics\" is a half-truth: logs go there, metrics don't.",
+    "noteLink": "/notes/3-management-governance/monitoring#azure-monitor-big-picture",
+    "difficulty": 3,
+    "source": "notes",
+    "scope": "deep"
+  },
+  {
+    "id": "mg-mon-061",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "hotspot",
+    "stem": "An Azure Monitor alert rule combines the target resource, the ___ to monitor, and the ___ that must be met. When the alert fires, ___ determines who is notified and which automated action runs, such as a Logic App.",
+    "blanks": [
+      [
+        "tag",
+        "signal",
+        "policy definition"
+      ],
+      [
+        "budget",
+        "resource lock",
+        "condition"
+      ],
+      [
+        "an action group",
+        "a resource group",
+        "a management group",
+        "an initiative"
+      ]
+    ],
+    "answer": [
+      1,
+      2,
+      0
+    ],
+    "explanation": "An alert rule = target resource + signal (a metric, log query or activity log event) + condition (for example, CPU above 80% for 5 minutes). When the condition is met the alert fires, and the action groups attached to the rule decide what happens: email, SMS, push, voice, or automation through Logic Apps, Azure Functions, Automation runbooks or webhooks. Action groups are reusable across many alert rules.",
+    "breakdown": {
+      "0": "Signal: the data being watched. Tags and policy definitions aren't monitored by alert rules.",
+      "1": "Condition: the threshold or logic. Budgets belong to Cost Management, and locks block delete/modify operations.",
+      "2": "An action group: notifications plus automated actions. Resource groups, management groups and initiatives are organisation and governance concepts."
+    },
+    "trap": "Action GROUP (who and what happens) vs resource GROUP (a container for resources). They sound alike and do completely different things.",
+    "noteLink": "/notes/3-management-governance/monitoring#alerts-and-action-groups",
+    "difficulty": 2,
+    "source": "notes"
+  },
+  {
+    "id": "mg-mon-062",
+    "domain": "management-governance",
+    "topic": "azure-monitor",
+    "type": "single",
+    "stem": "A web app is monitored with Application Insights. You want to be alerted automatically when the app shows an **abnormal rise in its failed request rate** compared with its normal pattern. You **don't want to define a threshold** yourself. Which type of alert should you use?",
+    "options": [
+      "A metric alert with a static threshold",
+      "Smart detection",
+      "A Service Health alert",
+      "A Resource Health alert"
+    ],
+    "answer": 1,
+    "explanation": "Smart detection in Application Insights uses machine learning: after about 24 hours it has learned the app's normal failure rate, and it alerts in near real time on an abnormal rise. No threshold or configuration is needed, and the alert includes an analysis of the failures to speed up diagnosis.",
+    "breakdown": {
+      "0": "A static threshold is exactly what you don't want to set. It also ignores the app's normal pattern.",
+      "1": "Correct. Smart detection learns normal behavior and alerts on anomalies with no threshold to set.",
+      "2": "Service Health alerts are about Azure platform incidents and maintenance, not your app's failures.",
+      "3": "Resource Health reports whether the resource itself is available. It doesn't detect anomalies in an app's failure rate."
+    },
+    "trap": "\"No threshold\" + \"abnormal compared with normal behavior\" → machine learning → smart detection.",
+    "noteLink": "/notes/3-management-governance/monitoring#alerts-and-action-groups",
+    "difficulty": 2,
+    "source": "notes",
+    "scope": "deep"
+  }
+]
